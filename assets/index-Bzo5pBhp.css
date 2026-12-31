@@ -126,17 +126,26 @@ body:not(.touch) #difficulty{top:76px;bottom:auto;left:max(20px,env(safe-area-in
 .touch #text-size{display:none}
 body:not(.touch) :is(.hud,.hint,.toast,#frozen,.broadcast-caption,#havana-caption,#havana-replay,#prize-note,.office-slip,#guest-guide>*,#folio:not(.quick-map) article,#guest-disc>:not(.record-set)){zoom:var(--tz,1)}
 /* The check-in screen is crowded, so it only grows a little, and only in wide windows. */
-@media (width>=1200px){body:not(.touch) :is(#tip-bulb,#map-open,.sound-note,.start-panel>p,.controls,.settings,.hotel-language,#text-size,#lobby-music,#difficulty,.check-in){zoom:calc(1 + (var(--tz,1) - 1) * .4)}
+@media (width>=1200px){body:not(.touch) :is(#tip-bulb,#map-open,#log-open,.sound-note,.start-panel>p,.controls,.settings,.hotel-language,#text-size,#lobby-music,#difficulty,.check-in){zoom:calc(1 + (var(--tz,1) - 1) * .4)}
 body:not(.touch) .settings[open]{max-height:66vh}}
-body:not(.touch) .hint{white-space:normal;text-align:center;width:max-content;max-width:min(calc((100vw - 370px) / var(--tz,1)),620px)}
-body:not(.touch) .hint[data-lesson]{max-width:min(calc((100vw - 370px) / var(--tz,1)),520px)}
+body:not(.touch) .hint{white-space:normal;text-align:center;width:max-content;max-width:min(calc((100vw - 710px) / var(--tz,1)),620px)}
+body:not(.touch) .hint[data-lesson]{max-width:min(calc((100vw - 710px) / var(--tz,1)),520px)}
 html[lang=en] body:not(.touch) #folio .ang-tab{font-size:12px;letter-spacing:-.01em;padding:0 2px}
 body:not(.touch) #havana-caption{max-width:min(calc(85vw / var(--tz,1)),720px)}
 body:not(.touch) .broadcast-caption{max-width:calc(80vw / var(--tz,1))}
 body:not(.touch) #guest-guide{width:min(calc(746px * var(--tz,1)),90vw)}
 @media(max-width:1100px){#text-size{top:130px}}
-@media(max-width:1199px){body:not(.touch) #guest-disc>:not(.record-set){zoom:calc(1 + (var(--tz,1) - 1) * .4)!important}body:not(.touch) .hint,body:not(.touch) .hint[data-lesson]{max-width:min(calc((100vw - 490px) / var(--tz,1)),520px)}}
+@media(max-width:1199px){body:not(.touch) #guest-disc>:not(.record-set){zoom:calc(1 + (var(--tz,1) - 1) * .4)!important}body:not(.touch) .hint,body:not(.touch) .hint[data-lesson]{max-width:min(calc((100vw - 590px) / var(--tz,1)),520px)}}
 @media(min-width:1101px){html:is([lang=en],[lang=ja],[lang=ko]) body:not(.touch) .hotel-language{right:calc(max(24px,env(safe-area-inset-right)) + 218px)}}
 #guest-disc .liner{border-radius:2px}
 #ending .roll .last-guest li{border:0;color:var(--gold)}
 #ending .roll .last-guest{margin-top:22vh}
+/* Desktop: the register sits beside the map and glows after each new stamp. */
+#log-open{z-index:4;position:absolute;left:170px;bottom:26px;color:#efcc83;letter-spacing:.11em;background:#0c1515dc;border:1px solid #e5bd748c;border-radius:4px;justify-content:center;align-items:center;gap:9px;min-height:46px;padding:0 13px;font:600 14px system-ui,sans-serif;display:flex;box-shadow:inset 0 0 0 3px #0c1515a6,0 2px 8px #0006}
+#log-open kbd{color:#f1dfbf;border:1px solid #d8b37269;border-radius:3px;padding:3px 5px;font:14px Georgia,serif}
+#log-open:is(:hover,:focus-visible){color:#fff1b3;background:#423318}
+#log-open.fresh{animation:log-fresh 1.5s ease-in-out 3}
+@keyframes log-fresh{50%{color:#1b140a;background:#efcc83;border-color:#fff1c8;box-shadow:0 0 18px #efcc83b0}}
+#log-open[hidden],.touch #log-open,:is(.reading,.ending-open,.in-guide,.falling,.sharing-smoke) #log-open,#game:has(#nap,#game-over:not([hidden])) #log-open{display:none}
+@media(prefers-reduced-motion:reduce){#log-open.fresh{animation:none;border-color:#fff1c8}}
+@media (width<=820px){body:not(.touch) #log-open{left:120px;bottom:14px;gap:5px;padding:0 9px}}
