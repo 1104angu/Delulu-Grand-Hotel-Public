@@ -6,7 +6,7 @@ import {hotelRules,tapeCaptions} from '../assets/angu/room.js';
 
 const read = file => readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const dict = JSON.parse(read('assets/locales/zh-TW.json'));
-const paths = ['index.html','assets/index-Cu0rZrRB.js','assets/angu/room.js','assets/angu/vera.js','assets/locales/i18n.js'];
+const paths = ['index.html','assets/index-Cu0rZrRB.js','assets/angu/room.js','assets/angu/vera.js','assets/locales/i18n.js','assets/office/puzzle.js'];
 const source=paths.map(read).join('\n');
 const keys=new Set();
 for(const [area,rows] of Object.entries(dict)) {
