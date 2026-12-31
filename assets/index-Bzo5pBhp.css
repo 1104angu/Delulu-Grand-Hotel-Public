@@ -137,3 +137,6 @@ body:not(.touch) #guest-guide{width:min(calc(746px * var(--tz,1)),90vw)}
 @media(max-width:1100px){#text-size{top:130px}}
 @media(max-width:1199px){body:not(.touch) #guest-disc>:not(.record-set){zoom:calc(1 + (var(--tz,1) - 1) * .4)!important}body:not(.touch) .hint,body:not(.touch) .hint[data-lesson]{max-width:min(calc((100vw - 490px) / var(--tz,1)),520px)}}
 @media(min-width:1101px){html:is([lang=en],[lang=ja],[lang=ko]) body:not(.touch) .hotel-language{right:calc(max(24px,env(safe-area-inset-right)) + 218px)}}
+#guest-disc .liner{border-radius:2px}
+#ending .roll .last-guest li{border:0;color:var(--gold)}
+#ending .roll .last-guest{margin-top:22vh}
