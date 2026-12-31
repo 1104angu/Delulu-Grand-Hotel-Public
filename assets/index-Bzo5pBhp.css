@@ -149,3 +149,7 @@ body:not(.touch) #guest-guide{width:min(calc(746px * var(--tz,1)),90vw)}
 #log-open[hidden],.touch #log-open,:is(.reading,.ending-open,.in-guide,.falling,.sharing-smoke) #log-open,#game:has(#nap,#game-over:not([hidden])) #log-open{display:none}
 @media(prefers-reduced-motion:reduce){#log-open.fresh{animation:none;border-color:#fff1c8}}
 @media (width<=820px){body:not(.touch) #log-open{left:120px;bottom:14px;gap:5px;padding:0 9px}}
+#guest-disc h3{margin-bottom:0}
+#ending .roll q{grid-column:2/-1;quotes:none;color:#d5ddd3c9;font-size:.86em;line-height:1.65;letter-spacing:.03em;padding-top:.35em;text-wrap:pretty}
+#ending .roll .guests{padding:14px 0}
+#ending .roll .guests ul{margin-top:1.5vh}

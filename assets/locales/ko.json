@@ -116,7 +116,7 @@
   "snow_intro": "눈이 하늘로 내릴 때까지 벤치에 앉아 계셨습니다. 아직 온기가 남아 있습니다. 앉으십시오.",
   "stillsecond_intro": "아직 서명 중이십니다. 잉크가 떨어지지 않았습니다. 프런트는 개업일부터 기다리고 있습니다.",
   "polarnight_intro": "오직 스크린 속에만 머무십니다. 매일 밤 객석을 바라보십니다. 오늘 밤 바라보는 사람은 당신입니다.",
-  "guest_no": "투숙객 {index}　·　{floor}　{place}"
+  "anomaly_no": "이변 {index}　·　{floor}　{place}"
  },
  "cinema": {
   "line_001": "자정의 단편",

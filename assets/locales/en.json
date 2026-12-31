@@ -116,7 +116,7 @@
   "snow_intro": "Sat on the bench until the snow fell upward. The seat is still warm. Please, sit down.",
   "stillsecond_intro": "Still signing in. The ink hasn't landed. The desk has been waiting since opening day.",
   "polarnight_intro": "Has only ever stayed on the screen. Watches the audience every night. Tonight, that is you.",
-  "guest_no": "Guest {index}　·　{floor}　{place}"
+  "anomaly_no": "Anomaly {index}　·　{floor}　{place}"
  },
  "cinema": {
   "line_001": "Midnight Short",
