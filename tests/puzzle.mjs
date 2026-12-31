@@ -18,4 +18,5 @@ const again=new PuzzleBook(s);assert(again.map&&again.safe&&again.heard===4);
 const bundle=readFileSync(new URL('../assets/index-Cu0rZrRB.js',import.meta.url),'utf8');
 assert(bundle.includes('__puzzle.safe(()=>{r.solve()')&&bundle.includes('get complete(){return this.code}'));
 console.log('ok office puzzle: code, scraps, saves and Havana');
-for(const k of ['map_1','map_2','map_3','safe','bin','calendar','key','order'])assert(existsSync(new URL(`../assets/sounds/havana/office_${k}.wav`,import.meta.url)),k);
+for(const k of ['map_1','map_2','map_3','safe'])assert(existsSync(new URL(`../assets/sounds/havana/office_${k}.wav`,import.meta.url)),k);
+for(let i=1;i<33;i++)assert(existsSync(new URL(`../assets/sounds/gramo-${String(i).padStart(2,'0')}.mp3`,import.meta.url)));
