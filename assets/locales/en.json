@@ -307,11 +307,12 @@
  "gate": {
   "click": "Click.",
   "unlocked": "(Somewhere, a lock clicks open)",
-  "line_003": "Enter the booth",
-  "line_004": "Warm light seeps through the gap in the door.",
-  "line_005": "The lock has loosened.　E　Push the door",
-  "pause": "{action}　·　Timer pauses once you're inside",
-  "locked": "Projection Booth　·　Locked"
+  "locked": "Projection Booth　·　Locked",
+  "peep": "Locked.　E　Look through the keyhole",
+  "peep_button": "Look through the keyhole",
+  "peep_end": "There is no one inside.",
+  "peep_leave": "Press any key to step back",
+  "peep_leave_touch": "Tap to step back"
  },
  "guide": {
   "line_001": "Left stick to walk, outer ring to walk briskly. Swipe right side to look",

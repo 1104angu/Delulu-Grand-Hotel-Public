@@ -123,7 +123,7 @@ function hotelRules(storage,announce,localKey='delulu-public.angu.achievements.1
   return {endChase,gateWatcher,cards,earned,tv,chase,survey,special,reset,pet(){if(earned.room)win("cat")},resetPreview(){for(const key in earned)delete earned[key];reset();best=tvBest=photos=smoke=0},
     get count(){return taken},
     canEnter(collection){return tapes.every(id=>collection.has(id))},
-    atDoor(level,room,pos){return level===3&&room==='screening'&&pos.z>26.4&&Math.abs(pos.x)<1.1},
+    atDoor(level,room,pos){return level===3&&room==='screening'&&pos.z>25.75&&Math.abs(pos.x)<1.1},
     visit(collection){if(!this.canEnter(collection))return false;win('room');return true},
     get saved(){return saved},
     get progress(){return {tv:[tvBest,100],parade:[best,4],sideB:[taken,5],hotel:[stamps,32],pit:[0,1],nap:[0,1],safe:[0,1],film:[photos,6],dream:[smoke,2],clean:[0,1],cat:[0,1],room:[0,1]}}
@@ -2792,7 +2792,7 @@ function connectHotel({player,world,game,tapes,screen,video,ray,clock,projector,
  album.share.bind(game.book);
  const checkGate=rules.gateWatcher(tapes,()=>album.unlock(latch));
  tapes.onCollected=checkGate;
- const door=button($('#game'),__t("gate.line_003"),enter);door.className='ang-door';door.hidden=true;__change(()=>{door.textContent=__t("gate.line_003")});
+ const door=button($('#game'),__t("gate.peep_button"),enter);door.className='ang-door';door.hidden=true;__change(()=>{door.textContent=__t("gate.peep_button")});
  const gameCanvas=player.canvas;
  const aim=ray();
  let enabled=false,inside=false;
@@ -2814,16 +2814,15 @@ function connectHotel({player,world,game,tapes,screen,video,ray,clock,projector,
    }
    return tv;
  }
+ // Public edition: the booth never opens, its keyhole does.
  function gate(){
-   if(!rules.canEnter(tapes))return __t("gate.locked",{count:rules.count});
-   const prompt=touch?__t("gate.line_004"):__t("gate.line_005");
-   return game.book.eligible?prompt:__t("gate.pause",{action:prompt});
+   return enabled&&!touch?__t("gate.peep"):__t("gate.locked",{count:rules.count});
  }
  function enter(){
-   if(inside||!playing()||!near()||!rules.canEnter(tapes))return;
+   if(inside||!playing()||!near()||!room.aimed())return;
    door.hidden=true;enabled=false;rules.reset();
    inside=true;game.anguPause();mute();projector(false);clock();
-   try{room.open(leave,()=>rules.visit(tapes),!game.book.eligible)}catch(err){console.error('Room unavailable',err);leave()}
+   try{room.open(leave)}catch(err){console.error('Room unavailable',err);leave()}
  }
  function leave(){
    if(!inside)return;
@@ -2842,7 +2841,7 @@ function connectHotel({player,world,game,tapes,screen,video,ray,clock,projector,
    e.stopImmediatePropagation();e.preventDefault();enter()
  },true);
  function frame(time,area){
-   checkGate();const active=playing();
+   checkGate();const active=playing();if(world.level===3)room.prepare();room.show(world.level===3);
    if(player.locked||game.ending){rules.special(game.book,game.fall.active,photos());rules.survey(game.book,tapes)}
    if(game.watch.over||game.fall.active||game.sleeping||game.dream.active||area.id==='screening'||area.id==='r207')rules.endChase();
    else if(active&&!rules.earned.parade){
@@ -2853,7 +2852,7 @@ function connectHotel({player,world,game,tapes,screen,video,ray,clock,projector,
      const receiver=active&&!game.sleeping&&!game.dream.active&&looking(area);
      rules.tv(time,video(),!!receiver,receiver);
    }
-   enabled=active&&rules.atDoor(world.level,area.id,player.position)&&rules.canEnter(tapes);
+   enabled=active&&rules.atDoor(world.level,area.id,player.position)&&room.aimed();
    if(door.hidden!==!(touch&&enabled))door.hidden=!(touch&&enabled);
  }
  return {frame,gate,get inside(){return inside},draw(time){room.draw(time)}};
