@@ -14,7 +14,9 @@ b.mark('map');assert.deepEqual([1,2,3].map(()=>b.line(found,true)),['puzzle.hava
 assert.equal(b.line(found,true),'puzzle.havana_calendar');b.line(found,true);found.add('calendar');
 assert.equal(b.line(found,true),'puzzle.havana_key');b.line(found,true);found.add('roomkey');assert.equal(b.line(found,true),'puzzle.havana_order');
 b.mark('safe');assert.equal(b.line(found,true),'puzzle.havana_safe');assert.equal(b.line(found,true),null);
-const again=new PuzzleBook(s);assert(again.map&&again.safe&&again.heard===4);
+const again=new PuzzleBook(s);assert(again.map&&again.safe&&again.heard===3&&again.told);
+// Safe first, map later: the three map lines still come.
+const late=new PuzzleBook(store());late.mark('safe');assert.equal(late.line(found,true),'puzzle.havana_safe');late.mark('map');assert.equal(late.line(found,true),'puzzle.havana_map_1');
 const bundle=readFileSync(new URL('../assets/index-Cu0rZrRB.js',import.meta.url),'utf8');
 assert(bundle.includes('__puzzle.safe(()=>{r.solve()')&&bundle.includes('get complete(){return this.code}'));
 console.log('ok office puzzle: code, scraps, saves and Havana');

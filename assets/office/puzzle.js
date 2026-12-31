@@ -13,14 +13,14 @@ export class PuzzleBook{
   constructor(storage){
     let d={};try{this.storage=storage??globalThis.localStorage;d=JSON.parse(this.storage?.getItem(KEY)||'{}')||{}}catch{}
     this.map=d.map===true;this.safe=d.safe===true;this.touched=d.touched===true;
-    this.heard=Number.isInteger(d.heard)?d.heard:0;this.flip=false;
+    this.heard=Number.isInteger(d.heard)?d.heard:0;this.told=d.told===true||this.heard>3;this.flip=false;
   }
-  save(){try{this.storage?.setItem(KEY,JSON.stringify({map:this.map,safe:this.safe,touched:this.touched,heard:this.heard}))}catch{}}
+  save(){try{this.storage?.setItem(KEY,JSON.stringify({map:this.map,safe:this.safe,touched:this.touched,heard:this.heard,told:this.told}))}catch{}}
   mark(k){if(!this[k]){this[k]=true;this.save()}}
   // What Havana says in his office. Null leaves the word to his ordinary hints.
   line(found,sawMap){
     if(this.map&&this.heard<3){this.heard++;this.save();return 'puzzle.havana_map_'+this.heard}
-    if(this.safe&&this.heard<4){this.heard=4;this.save();return 'puzzle.havana_safe'}
+    if(this.safe&&!this.told){this.told=true;this.save();return 'puzzle.havana_safe'}
     if(this.safe||!(sawMap||this.touched||this.map))return null;
     this.flip=!this.flip;if(!this.flip)return null;
     if(!this.map)return 'puzzle.havana_bin';

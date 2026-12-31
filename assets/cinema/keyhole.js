@@ -82,7 +82,8 @@ export function createKeyhole({scene,camera,touch,T,base='./assets/tv/'}){
   const ray=new Ray(),pane=new Bounds(V(-.62,FLOOR,27.62),V(.62,6.45,27.86)),hit=V(0,0,0);
   let done=null,last=0,clock=0,ended=0,patched=false;
   function finish(){if(done){const f=done;done=null;f()}}
-  function press(e){if(!done||clock<.6)return;if(e.type==='keydown'&&(e.repeat||e.ctrlKey||e.metaKey||e.altKey||/^(Tab|Shift|F\d)/.test(e.key)))return;e.preventDefault();e.stopImmediatePropagation();finish()}
+  // While the hole is open no key may reach the hotel behind it.
+  function press(e){if(!done)return;if(e.type==='keydown'&&(e.ctrlKey||e.metaKey||e.altKey||/^(Tab|Shift|F\d)/.test(e.key)))return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat||clock<.6)return;finish()}
   window.addEventListener('keydown',press,true);root.addEventListener('pointerdown',press);
   return {
     // The cinema arrives after the page, so keep asking until it is there.

@@ -156,7 +156,7 @@
   "line_030": "Thank you for greeting our guests.",
   "line_031": "Good night, traveler.",
   "line_032": "Your room will always be kept.",
-  "line_033": "G U E S T   P O R T R A I T S",
+  "line_033": "G U E S T    P O R T R A I T S",
   "line_034": "Delulu",
   "line_035": "Grand Hotel",
   "line_036": "Delulu Grand Hotel　 ·　 1928",
@@ -1280,7 +1280,7 @@
  "puzzle": {
   "map_title": "Scraps from the Bin",
   "map_help": "Six pieces, torn from the map on the wall by the look of it. Drag to move, tap to turn.",
-  "map_done": "The missing corner is back on the map.",
+  "map_done": "The missing corner is whole again.",
   "map_note": "In the circle, Havana's handwriting: \"Seven hours after the tide turns, the mouth of the cave shows. Let no one see this.\"",
   "scrap": "Scrap {index}",
   "scrap_set": "Scrap {index}, in place",
