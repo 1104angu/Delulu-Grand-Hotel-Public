@@ -63,7 +63,7 @@ async function turn() {
   }
 }
 function stayed() {
-  try { return Object.keys(localStorage).some(k => k.startsWith('delulu.register.') && !k.endsWith('.fused')); } catch { return false; }
+  try { return Object.keys(localStorage).some(k => k.startsWith('delulu-public.register.') && !k.endsWith('.fused')); } catch { return false; }
 }
 
 if (box) {

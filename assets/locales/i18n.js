@@ -1,7 +1,7 @@
 // Translation files use the same group.key paths. A translated value can be
 // a string or {text, note}, so translators can keep the contextual notes.
 export const languages = ['zh-TW', 'en', 'ja', 'ko'];
-const storageKey = 'delulu.language';
+const storageKey = 'delulu-public.language';
 const browser = typeof document !== 'undefined';
 const cache = new Map();
 const listeners = new Set();
@@ -122,6 +122,14 @@ export async function selectLanguage(code, menu=false) {
   }
   for (const fn of listeners) fn(previous);
 }
+// First visit: follow the browser, and use English for every other language.
+export function browserLanguage(list = navigator.languages) {
+  for (const code of list || []) {
+    const found = { zh: 'zh-TW', en: 'en', ja: 'ja', ko: 'ko' }[code.slice(0, 2).toLowerCase()];
+    if (found) return found;
+  }
+  return 'en';
+}
 base = await read('zh-TW');
 current = catalog(base);
 cache.set('zh-TW',current);
@@ -130,7 +138,7 @@ if (browser) {
   let saved;
   try { saved = localStorage.getItem(storageKey); } catch {}
   const param = new URLSearchParams(location.search).get('lang');
-  await selectLanguage([param,saved].find(c=>languages.includes(c)) || 'zh-TW');
+  await selectLanguage([param,saved].find(c=>languages.includes(c)) || browserLanguage());
 }
 
 let building = browser;

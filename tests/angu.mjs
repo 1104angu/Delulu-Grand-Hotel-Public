@@ -390,7 +390,7 @@ test('the forest bird is quieter at the door and changes sides with the camera',
 });
 
 // Exercise the shipped collection and the real hotel hook, including laundry's separate save.
-const first=bundle.indexOf('var wh=`delulu.rohe.1`'),end=bundle.indexOf(',Eh=new Aa',first);
+const first=bundle.indexOf('var wh=`delulu-public.rohe.1`'),end=bundle.indexOf(',Eh=new Aa',first);
 assert(first>=0&&end>first);
 const tapeIds=Object.keys(angu.tracks);
 const Collection=new Function('ef',bundle.slice(first,end)+';return Th')(tapeIds.slice(1).map(id=>({id})));
