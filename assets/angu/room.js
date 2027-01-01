@@ -251,8 +251,21 @@ function createShare(ui,medal,preview){
  refresh();return {open,refresh,bind(value){book=value;refresh()}}
 }
 
+const tapeTabStyles=`
+#folio:not(.quick-map) #guest-map:has(.tape-tab){container-type:inline-size}
+#folio:not(.quick-map) #guest-map:has(.tape-tab) nav{grid-template-columns:1.3fr repeat(3,.85fr) 1.5fr 1.75fr}
+#guest-map .tape-tab small{margin-left:.4em;font:600 13px Georgia,serif}
+@container (max-width:510px){
+ #folio:not(.quick-map) #guest-map:has(.tape-tab) nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #folio:not(.quick-map) #guest-map nav button{white-space:normal;overflow-wrap:anywhere}
+ #guest-map .tape-album{grid-template-columns:1fr;gap:14px;padding-block:12px}
+ #guest-map .tape-art{width:min(60%,200px);justify-self:center}
+ #guest-map .tape-track{min-width:0;text-align:center}
+ #guest-map .tape-track p{margin-bottom:12px}
+ #guest-map .tape-strip button{min-width:0}
+}`;
 function installAlbum(showcase,css){
- const doc=document, style=doc.createElement('style');style.textContent=css;doc.head.append(style);
+ const doc=document, style=doc.createElement('style');style.textContent=css+tapeTabStyles;doc.head.append(style);
  const $=s=>doc.querySelector(s);
  const make=(tag,cls,root)=>{const e=doc.createElement(tag);e.className=cls;root.append(e);return e};
  const text=(parent,tag,value)=>{const e=make(tag,'',parent);e.textContent=value;return e};
@@ -328,6 +341,21 @@ function installAlbum(showcase,css){
  if(showcase)store={getItem:()=>null,setItem(){}};
  const rules=hotelRules(store,notify);
  const folio=$('#folio'), nav=$('#guest-map nav');
+ // The public register already builds the album and wires its hidden fifth
+ // tab. Reuse that handler and the same collection as the PRIVATE door.
+ function bindTapes(tapes){
+   if(!tapes.complete)preloadGateSound();
+   const tapeTab=nav.querySelector('button[hidden]');
+   if(!tapeTab||!folio.querySelector('.tape-album'))return;
+   tapeTab.classList.add('tape-tab');
+   tapeTab.hidden=false;
+   tapeTab.style.removeProperty('display');
+   tapeTab.textContent=__ui('tapes.tab');
+   const count=make('small','',tapeTab);
+   const refresh=()=>{count.textContent=tapes.count+'/'+Object.keys(tracks).length};
+   refresh();
+   return refresh
+ }
  const tab=button(nav,__ui("achievement.line_037"),open);tab.className='ang-tab';tab.setAttribute('aria-pressed','false');
  const panel=make('section','ang-ledger',nav.parentElement);panel.hidden=true;panel.setAttribute('aria-label',__t("achievement.line_038"));
  function draw(){
@@ -366,7 +394,7 @@ function installAlbum(showcase,css){
  doc.addEventListener('visibilitychange',()=>{rules.reset();if(!doc.hidden)notify()});
  window.addEventListener('blur',rules.reset);
  share=createShare({rules,make,text,button,$},medal,showcase);
- return {unlock,share,rules,open,draw,button,make,text,$,close,resetDemo(){if(!showcase)return;clearTimeout(fade);sound.hidden=true;clearTimeout(timer);timer=null;pop.classList.remove('show');stack.length=0;rules.resetPreview()}};
+ return {bindTapes,unlock,share,rules,open,draw,button,make,text,$,close,resetDemo(){if(!showcase)return;clearTimeout(fade);sound.hidden=true;clearTimeout(timer);timer=null;pop.classList.remove('show');stack.length=0;rules.resetPreview()}};
 }
 
 
@@ -1003,16 +1031,29 @@ function windowBird(ctx,url){
  return {tick,hush,dispose(){cancel.abort();hush();clip=null}}
 }
 
-let gateClips;
+let gateClips,gateRecording;
+function preloadGateSound(){
+ fetch(new URL('./private-unlock.wav',import.meta.url))
+   .then(response=>response.ok?response.arrayBuffer():null)
+   .then(data=>{gateRecording=data})
+   .catch(()=>{}) // The original latch remains available offline.
+}
 function playGateSound(ctx,output,handle=false){
  if(!ctx||ctx.state==='closed')return;
- try{
+ function play(buf){
+   const src=ctx.createBufferSource();src.buffer=buf;src.connect(output??ctx.destination);
+   src.onended=()=>src.disconnect();src.start()
+ }
+ function original(){
    const samples=(gateClips??=makeDeckClips(true))[handle?'handle':'unlock'];
    const buf=ctx.createBuffer(1,samples.length,deckHz);
    buf.getChannelData(0).set(samples);
-   const src=ctx.createBufferSource();src.buffer=buf;src.connect(output??ctx.destination);
-   src.onended=()=>src.disconnect();src.start()
- }catch{}
+   play(buf)
+ }
+ if(!handle&&gateRecording){
+   return ctx.decodeAudioData(gateRecording.slice(0)).then(play,original)
+ }
+ original()
 }
 
 // A single duck call. A short irregular reed pulse excites the changing
@@ -2792,8 +2833,9 @@ function studioView(stage,T,config,show){
 function connectHotel({player,world,game,tapes,screen,video,ray,clock,projector,mute,room,touch,album,latch,photos}){
  const {rules,make,button,$}=album;
  album.share.bind(game.book);
+ const refreshTapes=album.bindTapes?.(tapes);
  const checkGate=rules.gateWatcher(tapes,()=>album.unlock(latch));
- tapes.onCollected=checkGate;
+ tapes.onCollected=()=>{checkGate();refreshTapes?.()};
  const door=button($('#game'),__t("gate.peep_button"),enter);door.className='ang-door';door.hidden=true;__change(()=>{door.textContent=__t("gate.peep_button")});
  const gameCanvas=player.canvas;
  const aim=ray();
