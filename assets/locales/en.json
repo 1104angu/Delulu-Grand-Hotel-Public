@@ -1331,6 +1331,15 @@
   "credit_head": "The first guest",
   "credit_name": "Havana",
   "credit_place": "Arrived on opening day",
-  "credit_note": "Has not checked out."
+  "credit_note": "Has not checked out.",
+  "next": "There is a tape player on the crate. Press any key",
+  "next_touch": "There is a tape player on the crate. Tap",
+  "pick": "Choose a tape to play. Press 1 to 5",
+  "pick_touch": "Tap a tape to play it",
+  "tape_1": "Testing. ...Alright. Opening day, nineteen twenty-eight. Band's playing. Sun's gone red over the water. I signed the book first. Figure I'll stay a night or two.",
+  "tape_2": "The dining room's gone. Door's still there. Brick behind it. Nobody asked me. I set the table anyway.",
+  "tape_3": "Walked out the front gate this morning. Counted my steps. Came back in through the lobby. Never turned around once. So I quit counting.",
+  "tape_4": "Somebody has to keep the keys. Somebody has to tell the new ones good night. Wasn't supposed to be me. I was only passing through.",
+  "tape_5": "If you're hearing this, you found all five. Means you look at things proper. ...I'd like to go home too, you know. Don't tell the staff."
  }
 }
