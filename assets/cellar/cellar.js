@@ -194,6 +194,8 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
 
     // The first guest. He is borrowed from upstairs and handed back afterwards.
     const shadow=new Material({color:'#0a0706',toneMapped:false});
+    // Where he stands: a soft dark patch so his soles read as touching the stone.
+    const under=new Mesh(round,new Material({color:'#0a0706',toneMapped:false,transparent:true,opacity:.6,depthWrite:false}));under.name='stairs-contact-shadow';under.scale.set(.62,.004,.4);under.position.set(.27,1.194,3.46);under.visible=false;scene.add(under);
     function bring(){
       const v=vrm?.(),g=v?.scene;if(!g||guest)return;
       const kept={parent:g.parent,position:g.position.clone(),rotation:g.rotation.clone(),visible:g.visible,mats:[],bones:[]};
@@ -212,9 +214,19 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
           v.update(0)
         }catch(err){console.warn('Cellar pose',err)}
       }
-      scene.add(g);g.visible=true;g.position.set(.27,0,3.62);g.rotation.set(0,Math.PI,.1);g.updateMatrixWorld(true);
-      let low=Infinity;g.traverse(o=>{if(o.isBone){const y=o.getWorldPosition(vec(0,0,0)).y;if(y<low)low=y}});
-      if(isFinite(low))g.position.y=1.19-low+.015;g.updateMatrixWorld(true);
+      scene.add(g);g.visible=true;g.position.set(.27,0,3.44);g.rotation.set(0,Math.PI,.1);g.updateMatrixWorld(true);
+      // Stand him on the landing by his soles: measure the posed mesh itself, not the bones.
+      let low=Infinity;const at=vec(0,0,0);
+      g.traverse(o=>{
+        if(!o.isMesh)return;const n=o.geometry.attributes.position.count;
+        if(o.isSkinnedMesh)o.skeleton.update();
+        for(let i=0;i<n;i+=3){
+          if(o.getVertexPosition)o.getVertexPosition(i,at);else at.fromBufferAttribute(o.geometry.attributes.position,i);
+          const y=at.applyMatrix4(o.matrixWorld).y;if(y<low)low=y
+        }
+      });
+      if(isFinite(low)){g.position.y+=1.19-low;g.updateMatrixWorld(true)}
+      under.visible=true;
       guest={v,g,kept}
     }
     function send(){
@@ -222,7 +234,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
       for(const [o,m,c] of kept.mats){o.material=m;o.frustumCulled=c}
       for(const [b,q,p] of kept.bones){b.quaternion.copy(q);b.position.copy(p)}
       kept.parent?.add(g);g.position.copy(kept.position);g.rotation.copy(kept.rotation);g.visible=kept.visible;
-      try{v.update(0)}catch{}g.updateMatrixWorld(true)
+      try{v.update(0)}catch{}g.updateMatrixWorld(true);under.visible=false
     }
     const was=renderer.autoClear;
     return {
@@ -379,6 +391,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     get heard(){return heard.size},get read(){return read},get found(){return found>=0},
     act,hear,leave,
     // For looking at the last picture without playing through.
-    meet(){if(open){room.bring();yaw=Math.PI;pitch=.2;glide=null}}
+    meet(){if(open){room.bring();yaw=Math.PI;pitch=.2;glide=null}},
+    debugCam(v){if(open){room.cam.position.set(v[0],v[1],v[2]);yaw=v[3];pitch=v[4];glide=null}}
   }
 }
