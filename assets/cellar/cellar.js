@@ -35,9 +35,9 @@ const css=`
 #cellar .in,#cellar .out{font:1.9cqw/1 "Cellar Hand",Georgia,"Noto Serif TC",PMingLiU,serif}
 #cellar .in{left:52.6%;top:38.6%;transform:rotate(-8.6deg)}
 #cellar .out{left:53.2%;top:43.6%;transform:rotate(-8.6deg)}
-#cellar p{position:absolute;left:0;right:0;bottom:16%;margin:0;text-align:center;color:#f3e3c8;font:clamp(18px,3.4vh,30px)/1.5 Georgia,"Noto Serif TC",PMingLiU,serif;letter-spacing:.06em;text-shadow:0 2px 10px #000,0 0 3px #000;opacity:0;transition:opacity .4s}
+#cellar p{position:absolute;left:0;right:0;bottom:7%;margin:0;text-align:center;color:#f3e3c8;font:clamp(18px,3.4vh,30px)/1.5 Georgia,"Noto Serif TC",PMingLiU,serif;letter-spacing:.06em;text-shadow:0 2px 10px #000,0 0 3px #000;opacity:0;transition:opacity .4s}
 #cellar p.on{opacity:1}
-#cellar small{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));text-align:center;color:#cbb994;font:14px system-ui,sans-serif;letter-spacing:.06em;text-shadow:0 1px 6px #000;opacity:0;transition:opacity .6s}
+#cellar small{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));text-align:center;color:#cbb994;font:italic 15px Georgia,"Noto Serif TC",PMingLiU,serif;letter-spacing:.06em;text-shadow:0 1px 6px #000;opacity:0;transition:opacity .6s}
 #cellar small.on{opacity:1}
 body.below #game>:not(#scene):not(#cellar){visibility:hidden!important}
 `;
