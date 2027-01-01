@@ -58,7 +58,7 @@
 | `assets/angu/forest.webp` | 窗外森林照片，未見主要文字。 |
 | `assets/tapes/back.jpg` | 卡帶背面。封面圖案無主要文字，卷名由程式繪製。 |
 | `assets/tapes/brick.jpg` | 空桌。封面圖案無主要文字，卷名由程式繪製。 |
-| `assets/tapes/laundry.jpg` | 紅太陽。封面圖案無主要文字，卷名由程式繪製。 |
+| `assets/tapes/laundry.jpg` | 曬痕。封面圖案無主要文字，卷名由程式繪製。 |
 | `assets/tapes/night.jpg` | 晚安。封面圖案無主要文字，卷名由程式繪製。 |
 | `assets/tapes/roof.jpg` | 謝幕。封面圖案無主要文字，卷名由程式繪製。 |
 | `assets/tapes/sea.jpg` | 潮汐。封面圖案無主要文字，卷名由程式繪製。 |
@@ -110,8 +110,8 @@
 
 | 檔名 | 版本、內容與字幕鍵 |
 |---|---|
-| `assets/angu/tapes/laundry.mp3` | 01《紅太陽》原聲。玩家進房、鎖鏈安谷開場和自我介紹。tapeVoice.laundry_001 至 laundry_013 |
-| `assets/angu/tapes/laundry-rojo.mp3` | 01《紅太陽》卡帶混音。玩家進房、鎖鏈安谷開場和自我介紹。tapeVoice.laundry_001 至 laundry_013 |
+| `assets/angu/tapes/laundry.mp3` | 01《曬痕》原聲。玩家進房、鎖鏈安谷開場和自我介紹。tapeVoice.laundry_001 至 laundry_013 |
+| `assets/angu/tapes/laundry-rojo.mp3` | 01《曬痕》卡帶混音。玩家進房、鎖鏈安谷開場和自我介紹。tapeVoice.laundry_001 至 laundry_013 |
 | `assets/angu/tapes/brick.mp3` | 02《空桌》原聲。感謝玩家走進哈瓦那的飯店、2026 年的創作與 2027 年的陪伴。tapeVoice.brick_001 至 brick_030 |
 | `assets/angu/tapes/brick-rojo.mp3` | 02《空桌》卡帶混音。感謝玩家走進哈瓦那的飯店、2026 年的創作與 2027 年的陪伴。tapeVoice.brick_001 至 brick_030 |
 | `assets/angu/tapes/sea.mp3` | 03《潮汐》原聲。AI 時代寫卡的意義、熱情與讓角色活起來。tapeVoice.sea_001 至 sea_042 |

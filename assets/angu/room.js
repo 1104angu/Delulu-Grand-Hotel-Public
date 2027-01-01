@@ -3,7 +3,7 @@ import {t as __t, html as __html, escapeText as __esc, localized as __loc, onLan
 // Delulu Grand Hotel | Angu's room. Paths are relative to the hotel index.html.
 // Web copies of the five recordings. The cue sheet below uses the same IDs.
 export const tracks={
-  laundry:'./assets/angu/tapes/laundry.mp3', // 紅太陽
+  laundry:'./assets/angu/tapes/laundry.mp3', // 曬痕
   brick:'./assets/angu/tapes/brick.mp3',   // 空桌
   sea:'./assets/angu/tapes/sea.mp3',     // 潮汐
   night:'./assets/angu/tapes/night.mp3',   // 晚安
