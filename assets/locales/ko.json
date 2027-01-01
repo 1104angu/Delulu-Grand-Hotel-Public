@@ -32,7 +32,9 @@
   "line_048": "{tier} 업적　／　획득",
   "bronze": "동",
   "silver": "은",
-  "gold": "금"
+  "gold": "금",
+  "cellar_name": "첫 번째 투숙객",
+  "cellar_condition": "테이프 다섯 개를 모아 바 뒤 계단을 내려간다"
  },
  "album": {
   "line_001": "투숙객 업적",
@@ -449,7 +451,7 @@
   "line_016": "물담배를 클릭하거나 E 키　·　하바나와 물담배 함께 피우기",
   "line_017": "식당 문 뒤에는 벽돌 벽뿐이다.　{action}",
   "line_018": "테이프나 \"줍기\"를 탭",
-  "line_019": "클릭하거나 E 키로 로호의 테이프 줍기",
+  "line_019": "탭하거나 E를 눌러 테이프를 줍는다",
   "line_020": "침대나 \"낮잠\"을 탭해 잠깐 쉬기",
   "line_021": "침대를 클릭하거나 E 키로 낮잠",
   "line_022": "USB를 탭해 만지기　·　\"묻기\"를 탭해 물어보기",
@@ -1249,23 +1251,24 @@
   "night_line": "당신이 잠든 뒤 그는 볼륨을 가장 작게 줄였다.",
   "roof_title": "커튼콜",
   "roof_line": "박수는 멈췄다. 바람은 아직 불고 있다.",
-  "laundry_gramophone_title": "로호의 테이프 · 비뚤어진 붉은 태양",
+  "laundry_gramophone_title": "붉은 태양",
   "laundry_gramophone_note": "B면으로 뒤집으면 날이 밝는다.",
-  "line_012": "✦ 카드 배경 해금",
-  "line_013": "\n로호의 체크아웃 카드 배경이 해금되었습니다",
+  "line_012": "　✦ 바 뒤의 문이 열렸다",
+  "line_013": "\n바 뒤의 그 문이 열렸다.",
   "line_014": "(이번 숙박에 한함)",
   "line_015": "비뚤어진 붉은 태양",
-  "line_016": "R O J O　 ／　 T A P E S",
+  "line_016": "H A V A N A　 ／　 T A P E S",
   "line_017": "테이프 선택",
   "line_018": "미수집",
   "line_019": "미수록",
   "line_020": "테이프 잡음만 들린다.",
-  "line_021": "✦ 로호 배경 해금. 체크아웃 카드의 화살표로 바꿀 수 있습니다.",
+  "line_021": "✦ 다섯 개를 모두 모았다. 바 뒤의 문이 열려 있다.",
   "line_023": "{index}번 테이프 미수록",
-  "line_024": "테이프 {count}개를 더 찾으면 로호의 체크아웃 카드 배경이 해금됩니다.",
-  "line_025": "로호의 테이프　{count} / 5　·　{titles}{bonus}",
-  "line_026": "로호의 테이프　{count} / 5　·　{title}\n{description}{bonus}{status}",
-  "track": "0{index}　{title}"
+  "line_024": "{count}개 더 찾아야 한다.",
+  "line_025": "하바나의 테이프　{count} / 5　·　{titles}{bonus}",
+  "line_026": "하바나의 테이프　{count} / 5　·　{title}\n{description}{bonus}{status}",
+  "track": "0{index}　{title}",
+  "last": "라벨에는 그의 글씨로 이렇게 적혀 있다: {name}"
  },
  "timer": {
   "line_001": "테스트용 · 참가 제외",
@@ -1313,5 +1316,21 @@
   "havana_map_2": "그 동굴은 마을 밖으로 이어져. 썰물이면 걸어갈 수 있어. 가지 마.",
   "havana_map_3": "한 번 가 봤어. 절반쯤 갔을 때 프런트에서 내 이름을 부르더군.",
   "havana_safe": "가져가. 언젠가 정말 집에 돌아가거든, 나 대신 바다 건너편을 한번 봐 줘."
+ },
+ "cellar": {
+  "book_title": "딜루루 그랜드 호텔　·　숙박부　·　1928",
+  "book_in": "입실　개업일",
+  "book_out": "퇴실　",
+  "turn": "뒤에서 발소리가 난다. 아무 키나 눌러 돌아본다",
+  "turn_touch": "뒤에서 발소리가 난다. 탭해서 돌아본다",
+  "line": "……여길 찾았네.",
+  "locked": "PRIVATE　·　잠김　·　테이프 {count} / 5",
+  "open": "자물쇠가 열려 있다.　E　내려가기",
+  "open_touch": "자물쇠가 열려 있다.",
+  "button": "내려가기",
+  "credit_head": "첫 번째 투숙객",
+  "credit_name": "하바나",
+  "credit_place": "개업일에 입실",
+  "credit_note": "아직 퇴실하지 않았습니다."
  }
 }

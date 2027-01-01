@@ -32,7 +32,9 @@
   "line_048": "{tier} achievement　／　earned",
   "bronze": "Bronze",
   "silver": "Silver",
-  "gold": "Gold"
+  "gold": "Gold",
+  "cellar_name": "The First Guest",
+  "cellar_condition": "Find all five tapes and take the stairs behind the bar"
  },
  "album": {
   "line_001": "Guest Achievements",
@@ -449,7 +451,7 @@
   "line_016": "Click the hookah or press E　·　Share a hookah with Havana",
   "line_017": "Behind the dining room door, only a brick wall.　{action}",
   "line_018": "Tap the tape or \"Pick up\"",
-  "line_019": "Click or press E to pick up Rojo's tape",
+  "line_019": "Tap or press E to pick up the tape",
   "line_020": "Tap the bed or \"Nap\" for a rest",
   "line_021": "Click the bed or press E for a nap",
   "line_022": "Tap the flash drive to touch it　·　Tap \"Ask\" to ask",
@@ -1249,23 +1251,24 @@
   "night_line": "After you fell asleep, he turned the volume all the way down.",
   "roof_title": "Curtain Call",
   "roof_line": "The applause stopped. The wind is still blowing.",
-  "laundry_gramophone_title": "Rojo's Tape · The Crooked Red Sun",
+  "laundry_gramophone_title": "Red Sun",
   "laundry_gramophone_note": "Flip to side B and the sky turns light.",
-  "line_012": "✦ Card background unlocked",
-  "line_013": "\nRojo's checkout card background unlocked",
+  "line_012": "　✦ The door behind the bar is open",
+  "line_013": "\nThe door behind the bar has opened.",
   "line_014": "(valid this stay)",
   "line_015": "The Crooked Red Sun",
-  "line_016": "R O J O　 ／　 T A P E S",
+  "line_016": "H A V A N A　 ／　 T A P E S",
   "line_017": "Choose a tape",
   "line_018": "Not collected",
   "line_019": "Not recorded",
   "line_020": "Only the hiss of the tape.",
-  "line_021": "✦ Rojo background unlocked. Use the arrows on the checkout card to switch.",
+  "line_021": "✦ All five are here. The door behind the bar is open.",
   "line_023": "Tape {index} not yet recorded",
-  "line_024": "Find {count} more tapes to unlock Rojo's checkout card background.",
-  "line_025": "Rojo's tapes　{count} / 5　·　{titles}{bonus}",
-  "line_026": "Rojo's tapes　{count} / 5　·　{title}\n{description}{bonus}{status}",
-  "track": "0{index}　{title}"
+  "line_024": "{count} more to find.",
+  "line_025": "Havana's tapes　{count} / 5　·　{titles}{bonus}",
+  "line_026": "Havana's tapes　{count} / 5　·　{title}\n{description}{bonus}{status}",
+  "track": "0{index}　{title}",
+  "last": "The label, in his handwriting, reads: {name}"
  },
  "timer": {
   "line_001": "Test only · not entered",
@@ -1313,5 +1316,21 @@
   "havana_map_2": "That cave leads out of town. You can walk it at low tide. Don't.",
   "havana_map_3": "I walked it once. Halfway through, I heard the front desk call my name.",
   "havana_safe": "Keep it. If you ever make it home, look at the other side of the sea for me."
+ },
+ "cellar": {
+  "book_title": "DELULU GRAND HOTEL　·　REGISTER　·　1928",
+  "book_in": "Arrived: opening day",
+  "book_out": "Departed:",
+  "turn": "Footsteps behind you. Press any key to turn around",
+  "turn_touch": "Footsteps behind you. Tap to turn around",
+  "line": "...So you found it.",
+  "locked": "PRIVATE　·　Locked　·　Tapes {count} / 5",
+  "open": "The lock is open.　E　Go down",
+  "open_touch": "The lock is open.",
+  "button": "Go down",
+  "credit_head": "The first guest",
+  "credit_name": "Havana",
+  "credit_place": "Arrived on opening day",
+  "credit_note": "Has not checked out."
  }
 }

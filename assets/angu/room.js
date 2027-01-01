@@ -22,7 +22,8 @@ function hotelRules(storage,announce,localKey='delulu-public.angu.achievements.1
     __loc(['safe',null,null,null],{"1":"achievement.gold","2":"achievement.safe_name","3":"achievement.safe_condition"}),
     __loc(['film',null,null,null],{"1":"achievement.silver","2":"achievement.film_name","3":"achievement.film_condition"}),
     __loc(['dream',null,null,null],{"1":"achievement.silver","2":"achievement.dream_name","3":"achievement.dream_condition"}),
-    __loc(['clean',null,null,null],{"1":"achievement.gold","2":"achievement.clean_name","3":"achievement.clean_condition"})
+    __loc(['clean',null,null,null],{"1":"achievement.gold","2":"achievement.clean_name","3":"achievement.clean_condition"}),
+    __loc(['cellar',null,null,null],{"1":"achievement.gold","2":"achievement.cellar_name","3":"achievement.cellar_condition"})
   ];
   let earned=Object.create(null), saved=true;
   try{
@@ -69,6 +70,7 @@ function hotelRules(storage,announce,localKey='delulu-public.angu.achievements.1
   function special(book,falling=false,pictures=0){
     if(falling||book.recorded?.has?.('pit')) win('pit');
     if(book.gold) win('safe');
+    try{if(storage.getItem('delulu-public.cellar.1')==='1')win('cellar')}catch{}
     if(book.tapes?.awake) win('nap');
     photos=Math.max(photos,pictures);if(photos>=6)win('film');
     smoke=Number(!!(book.smokeDream&1))+Number(!!(book.smokeDream&2));if(smoke===2)win('dream');
