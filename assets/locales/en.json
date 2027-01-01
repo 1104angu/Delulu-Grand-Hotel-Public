@@ -1321,8 +1321,8 @@
   "book_title": "DELULU GRAND HOTEL　·　REGISTER　·　1928",
   "book_in": "Arrived: opening day",
   "book_out": "Departed:",
-  "turn": "Footsteps behind you. Press any key to turn around",
-  "turn_touch": "Footsteps behind you. Tap to turn around",
+  "turn": "Footsteps on the stairs behind you.",
+  "turn_touch": "Footsteps on the stairs behind you.",
   "line": "...So you found it.",
   "locked": "PRIVATE　·　Locked　·　Tapes {count} / 5",
   "open": "The lock is open.　E　Go down",
@@ -1332,14 +1332,16 @@
   "credit_name": "Havana",
   "credit_place": "Arrived on opening day",
   "credit_note": "Has not checked out.",
-  "next": "There is a tape player on the crate. Press any key",
-  "next_touch": "There is a tape player on the crate. Tap",
-  "pick": "Choose a tape to play. Press 1 to 5",
+  "next": "A register and a tape deck sit on the crates. Drag to look, click to examine",
+  "next_touch": "A register and a tape deck sit on the crates. Swipe to look, tap to examine",
+  "pick": "Click a tape to play it, or press 1 to 5",
   "pick_touch": "Tap a tape to play it",
   "tape_1": "Testing. ...Alright. Opening day, nineteen twenty-eight. Band's playing. Sun's gone red over the water. I signed the book first. Figure I'll stay a night or two.",
   "tape_2": "The dining room's gone. Door's still there. Brick behind it. Nobody asked me. I set the table anyway.",
   "tape_3": "Walked out the front gate this morning. Counted my steps. Came back in through the lobby. Never turned around once. So I quit counting.",
   "tape_4": "Somebody has to keep the keys. Somebody has to tell the new ones good night. Wasn't supposed to be me. I was only passing through.",
-  "tape_5": "If you're hearing this, you found all five. Means you look at things proper. ...I'd like to go home too, you know. Don't tell the staff."
+  "tape_5": "If you're hearing this, you found all five. Means you look at things proper. ...I'd like to go home too, you know. Don't tell the staff.",
+  "book_first": "The register is still unread.",
+  "leave": "Go back up"
  }
 }
