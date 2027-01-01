@@ -71,6 +71,9 @@
 | 檔名 | 內容 |
 |---|---|
 | `assets/tv/keyhole.mp4`、`keyhole.webm` | 約 5.6 秒。放映機房鑰匙孔：穿大衣的客人從背後看，彎腰偷看後站直、開始回頭。畫面裡只有 PROJECTION 門牌，不用翻譯。 |
+| `assets/cellar/ledger.webp` | 地下室的入住簿，紙頁空白。上面的字由遊戲疊上去（cellar.book_*），四種語言都會換 |
+| `assets/cellar/doorway.mp4`、`.webm`、`.webp` | 約 5 秒。哈瓦那的剪影靠在地下室門邊，抬一下帽沿。沒有字 |
+| `assets/sounds/havana/cellar_found.wav` | 哈瓦那：...So you found it. 字幕 cellar.line |
 | `assets/tv/local-program.mp4` | 約 37.25 秒。兩台電視共用的麵包店、照相館、博物館、海濱度假屋、社區大學與哈瓦那節目。店招和黑板在影片內，抽樣未見燒錄對白。廣播字幕見 radio。 |
 | `assets/tv/spy-mobile.mp4` | 約 13 秒。哈瓦那紅黑諜戰動畫。抽樣未見固定台詞字幕。 |
 | `assets/tv/spy.mp4` | 約 13 秒。哈瓦那紅黑諜戰動畫。抽樣未見固定台詞字幕。 |
