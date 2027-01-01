@@ -6,7 +6,7 @@ const effects={
   hiss:'./audio/hiss.wav',
   cellar_runout:'./audio/runout.wav'
 };
-export function createDeckAudio(say){
+export function createDeckAudio(say,tileStep){
   const buffers=new Map(),sources=new Set();
   let ctx,active=false,generation=0;
   function load(key){
@@ -49,6 +49,18 @@ export function createDeckAudio(say){
     sources.add(s);
     s.start(0,offset)
   }
+  // The hotel no longer updates its mixer downstairs. Use its stone samples here.
+  const steps=[];
+  function footfall(n){
+    if(!active||!ctx||!tileStep||document.hidden)return;
+    const i=[1,3,0,2,3,1,2][n-1];
+    if(!steps[i]){
+      const samples=tileStep(i,ctx.sampleRate);
+      steps[i]=ctx.createBuffer(1,samples.length,ctx.sampleRate);
+      steps[i].copyToChannel(samples,0)
+    }
+    play(steps[i],n===7 ? .49 : n%2 ? .41 : .36)
+  }
   // These two recordings follow the glove's keyframes. Skip missed attacks
   // on a slow connection rather than letting a late latch hit the next line.
   function move(key,voice){
@@ -80,5 +92,5 @@ export function createDeckAudio(say){
     play(voice,.93);
     return voice.duration
   }
-  return {open,close,visibility,move,line}
+  return {open,close,visibility,move,line,footfall}
 }

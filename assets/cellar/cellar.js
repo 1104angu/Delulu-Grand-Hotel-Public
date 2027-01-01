@@ -3,7 +3,7 @@
 // Every mesh is named so its surface can be painted later without touching this file.
 import {t as __t, onLanguage} from '../locales/i18n.js';
 import {createTapeHand} from './tape-hand.js';
-import {createDeckAudio} from './deck-audio.js';
+import {createDeckAudio} from './deck-audio.js?v=2';
 export const SEEN='delulu-public.cellar.1',DOOR=[2,1.05,28];
 export const ORDER=['laundry','brick','sea','night','roof'];
 const TITLE=['tapes.laundry_title','tapes.brick_title','tapes.sea_title','tapes.night_title','tapes.roof_title'];
@@ -28,6 +28,8 @@ const css=`
 @font-face{font-family:"Cellar Hand";src:url(./assets/cellar/hand.woff2) format("woff2");font-display:block}
 #cellar{position:fixed;inset:0;z-index:40;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;transition:background-color .8s;cursor:grab}
 #cellar.on{background:#0000}
+#cellar.arriving{transition:none;cursor:default}
+#cellar.arriving button{display:none}
 #cellar.dark{background:#000;transition:background-color .5s}
 #cellar[hidden]{display:none}
 #cellar p{position:absolute;left:0;right:0;bottom:9%;margin:0;padding:0 9%;box-sizing:border-box;text-align:center;color:#f3e3c8;font:clamp(18px,3.4vh,30px)/1.5 Georgia,"Noto Serif TC",PMingLiU,serif;letter-spacing:.06em;text-shadow:0 2px 10px #000,0 0 3px #000;opacity:0;transition:opacity .4s;pointer-events:none}
@@ -57,7 +59,7 @@ export const PLAN={
   // soft: chosen for the picture, free to change.
   views:VIEW,start:START,guest:{x:.27,z:3.44,faces:'-z',lean:.1}
 };
-export function createCellar({player,world,game,tapes,camera,touch,say,engine,face,vrm,storage=globalThis.localStorage}){
+export function createCellar({player,world,game,tapes,camera,hotelScene,tileStep,touch,say,engine,face,vrm,storage=globalThis.localStorage}){
   const doc=document,style=doc.createElement('style');style.textContent=css;doc.head.append(style);
   const root=doc.createElement('div');root.id='cellar';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
   root.innerHTML='<p role="status"></p><small></small><button type="button"></button>';
@@ -66,9 +68,9 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
   const button=doc.createElement('button');button.type='button';button.className='ang-door';button.hidden=true;doc.getElementById('game').append(button);
   let open=false,clock=0,last=0,near=false,read=false,cur=-1,began=0,until=0,seated=false,found=-1,spoken=-1,quiet=0,step=0,turn=0;
   const heard=new Set,keys=new Set,look={x:0,z:0};
-  const audio=createDeckAudio(say);
+  const audio=createDeckAudio(say,tileStep);
   doc.addEventListener('visibilitychange',audio.visibility);
-  let yaw=0,pitch=0,glide=null,drag=null,room=null,guest=null;
+  let yaw=0,pitch=0,glide=null,drag=null,room=null,guest=null,arrival=null;
   const state=()=>stage(read,heard.size,cur>=0);
   function prompt(){
     const s=state();
@@ -413,6 +415,59 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     return atDoor(world.level,area,player.position,look)
   }
   const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+  const APPROACH=.6,WALK_DOWN=3.3;
+  function approach(){
+    // The handle on the lounge side of PRIVATE, relative to the door centre.
+    // Keep the hotel camera intact so a quick exit restores the player's view.
+    const cam=camera.clone(false),eye=cam.position.clone(),end=eye.clone();
+    const dx=DOOR[0]-eye.x,dz=DOOR[2]-eye.z;
+    const push=Math.min(.42,Math.max(0,dz-.65))/Math.max(.01,Math.hypot(dx,dz));
+    end.x+=dx*push;end.z+=dz*push;
+    const from=cam.quaternion.clone();
+    cam.position.copy(end);
+    cam.lookAt(DOOR[0]-.52,world.floorAt(DOOR[0],DOOR[2])+1.15,DOOR[2]-.094);
+    const to=from.clone().rotateTowards(cam.quaternion,.54);
+    return u=>{
+      if(cam.aspect!==camera.aspect){cam.aspect=camera.aspect;cam.updateProjectionMatrix()}
+      cam.position.lerpVectors(eye,end,u);cam.quaternion.slerpQuaternions(from,to,u);
+      engine.renderer.render(hotelScene,cam)
+    }
+  }
+  function stairs(t){
+    // Cruise between the landings, easing a little at either end.
+    const u=Math.min(1,Math.max(0,t/WALK_DOWN)),r=.12;
+    const travel=(u<r?u*u/(2*r):u>1-r?1-r-(1-u)**2/(2*r):u-r/2)/(1-r);
+    const z=3.46+(START[2]-3.46)*travel;
+    // Cross each 17 cm riser midway between two 28 cm treads.
+    const stride=Math.max(0,Math.min(7,(PLAN.landing.z[0]-z)/.28));
+    const a=stride*Math.PI,drop=stride-.64*Math.sin(2*a)/(2*Math.PI);
+    const x=.014*Math.sin(a)*ease(stride)*ease(7-stride);
+    const y=START[1]+PLAN.landing.y*(1-drop/7);
+    const tilt=-.08-.84*(1-ease((u-.03)/.92));
+    return {x,y,z,tilt,foot:Math.floor(stride+.24)}
+  }
+  function land(){
+    if(!arrival)return;
+    arrival=null;root.className='on';root.style.backgroundColor='';
+    room.cam.position.set(...START);yaw=0;pitch=-.08
+  }
+  function descend(dt){
+    arrival.time+=dt;
+    const t=arrival.time-(arrival.push?APPROACH:0);
+    if(t<0){
+      const u=arrival.time/APPROACH;
+      root.style.backgroundColor='rgba(0,0,0,'+ease((u-.35)/.63)+')';
+      arrival.push(ease(u));return
+    }
+    if(t>=(arrival.reduced ? .45 : WALK_DOWN)){land();return}
+    root.style.backgroundColor='rgba(0,0,0,'+(1-ease(t/.45))+')';
+    if(!arrival.reduced){
+      const p=stairs(t);
+      room.cam.position.set(p.x,p.y,p.z);pitch=p.tilt;
+      if(p.foot>arrival.foot){arrival.foot=p.foot;audio.footfall(p.foot)}
+    }
+    room.cam.rotation.set(pitch,yaw,0,'YXZ');room.show()
+  }
   function go(to,seconds=.8){
     const c=room.cam.position;let d=to[3]-yaw;d-=Math.round(d/(2*Math.PI))*2*Math.PI;
     glide={from:[c.x,c.y,c.z,yaw,pitch],to:[to[0],to[1],to[2],yaw+d,to[4]],start:clock,seconds}
@@ -423,11 +478,12 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     open=true;clock=last=quiet=0;read=seated=false;cur=found=spoken=-1;heard.clear();keys.clear();glide=drag=null;button.hidden=true;
     room.cam.position.set(...START);yaw=0;pitch=-.08;room.hand.reset();room.pilot(false);
     audio.open();
-    game.anguPause();line.className='';line.textContent='';help.className='';root.className='';root.hidden=false;doc.body.classList.add('below');
-    requestAnimationFrame(()=>root.classList.add('on'))
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    arrival={time:0,foot:0,reduced,push:!reduced&&hotelScene?approach():null};
+    game.anguPause();line.className='';line.textContent='';help.className='';root.className=arrival.push?'on arriving':'arriving';root.style.cursor='';root.hidden=false;doc.body.classList.add('below')
   }
   function close(){
-    audio.close();
+    land();audio.close();
     open=false;room.hand.reset();room.send();room.rest();root.hidden=true;root.className='';doc.body.classList.remove('below');keys.clear()
   }
   function leave(){
@@ -442,11 +498,13 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
   }
   function hear(i){
     if(!open||found>=0||cur>=0||!ORDER[i])return;
+    land();
     audio.move('insert',VOICE[i]);
     cur=i;began=clock;step=0;seated=false;help.className='';go(VIEW.deck,.7)
   }
   function act(hit){
     if(!hit||found>=0)return;
+    land();
     if(hit.action==='tape')hear(hit.tape);
     else if(hit.action==='book'){read=true;go(VIEW.book,.8);help.className='';quiet=clock+1.5}
     else if(hit.action==='deck')go(VIEW.deck,.7)
@@ -460,17 +518,19 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     e.preventDefault();e.stopImmediatePropagation();
     if(e.code==='Escape'){leave();return}
     if(e.repeat||found>=0)return;
+    if(arrival&&/^(Space|Enter|KeyE)$/.test(e.code)){land();return}
     if(/^(Digit|Numpad)[1-5]$/.test(e.code)){hear(+e.code.slice(-1)-1);return}
-    if(/^(Key[WASD]|Arrow)/.test(e.code)){keys.add(e.code);glide=null}
+    if(/^(Key[WASD]|Arrow)/.test(e.code)){land();keys.add(e.code);glide=null}
   },true);
   window.addEventListener('keyup',e=>{keys.delete(e.code)},true);
   window.addEventListener('blur',()=>keys.clear());
   root.addEventListener('pointerdown',e=>{
     if(!open||e.target===exit||e.button>0)return;
+    if(arrival){e.preventDefault();land();return}
     e.preventDefault();root.setPointerCapture?.(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false}
   });
   root.addEventListener('pointermove',e=>{
-    if(!open)return;
+    if(!open||arrival)return;
     if(!drag){if(e.pointerType==='mouse')root.style.cursor=found<0&&room.pick(e.clientX,e.clientY)?'pointer':'';return}
     if(e.pointerId!==drag.id||found>=0)return;
     if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<7)return;
@@ -519,7 +579,9 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
       return near?tapes.complete?touch?__t('cellar.open_touch'):__t('cellar.open'):__t('cellar.locked',{count:tapes.count}):''
     },
     draw(t){
-      if(!open)return;const dt=last?Math.min(.1,(t-last)/1e3):0;clock+=dt;last=t;
+      if(!open)return;const dt=last?Math.min(.1,(t-last)/1e3):0;last=t;
+      if(arrival){descend(dt);if(arrival)return}
+      clock+=dt;
       const cam=room.cam,c=cam.position;
       if(glide){
         const u=ease((clock-glide.start)/glide.seconds),a=glide.from,b=glide.to;
@@ -550,8 +612,8 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     get heard(){return heard.size},get read(){return read},get found(){return found>=0},
     act,hear,leave,
     // For looking at the last picture without playing through.
-    meet(){if(open){room.bring();yaw=Math.PI;pitch=.2;glide=null}},
-    debugCam(v){if(open){room.cam.position.set(v[0],v[1],v[2]);yaw=v[3];pitch=v[4];glide=null}},
+    meet(){if(open){land();room.bring();yaw=Math.PI;pitch=.2;glide=null}},
+    debugCam(v){if(open){land();room.cam.position.set(v[0],v[1],v[2]);yaw=v[3];pitch=v[4];glide=null}},
     get room(){return room}
   }
 }
