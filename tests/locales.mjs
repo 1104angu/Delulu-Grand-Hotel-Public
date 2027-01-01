@@ -25,7 +25,7 @@ for(const m of source.matchAll(/(?:__t|__ui|__uiHTML|__html)\(["'](\w+\.\w+)["']
 assert.deepEqual(languages,['zh-TW','en','ja','ko']);
 assert.ok(read('assets/index-Cu0rZrRB.js').includes('"1":"radio.hotel_1_caption"'), 'Hotel announcement must read its localized caption');
 assert.ok(!source.includes('德露露大飯店'), 'Outdated hotel name in game source');
-assert.equal(t('radio.hotel_1_caption'),'迪露露大飯店謹向各位介紹哈瓦那先生。');
+assert.equal(t('radio.hotel_1_caption'),'Delulu 大飯店謹向各位介紹哈瓦那先生。');
 assert.match(t('cards.preserve_intro'),/開幕還早/);
 assert.equal(Object.keys(dict.tapeVoice).length,Object.values(tapeCaptions).flat().length);
 assert.equal(t('route.guest_room',{name:'$& {name}'}),'207　·　$& {name} 的房間　·　點床小睡一下');
