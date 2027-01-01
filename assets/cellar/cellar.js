@@ -3,6 +3,7 @@
 // Every mesh is named so its surface can be painted later without touching this file.
 import {t as __t, onLanguage} from '../locales/i18n.js';
 import {createTapeHand} from './tape-hand.js';
+import {createDeckAudio} from './deck-audio.js';
 export const SEEN='delulu-public.cellar.1',DOOR=[2,1.05,28];
 export const ORDER=['laundry','brick','sea','night','roof'];
 const TITLE=['tapes.laundry_title','tapes.brick_title','tapes.sea_title','tapes.night_title','tapes.roof_title'];
@@ -65,6 +66,8 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
   const button=doc.createElement('button');button.type='button';button.className='ang-door';button.hidden=true;doc.getElementById('game').append(button);
   let open=false,clock=0,last=0,near=false,read=false,cur=-1,began=0,until=0,seated=false,found=-1,spoken=-1,quiet=0,step=0,turn=0;
   const heard=new Set,keys=new Set,look={x:0,z:0};
+  const audio=createDeckAudio(say);
+  doc.addEventListener('visibilitychange',audio.visibility);
   let yaw=0,pitch=0,glide=null,drag=null,room=null,guest=null;
   const state=()=>stage(read,heard.size,cur>=0);
   function prompt(){
@@ -419,10 +422,12 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     try{room??=build()}catch(err){console.error('Cellar unavailable',err);return}
     open=true;clock=last=quiet=0;read=seated=false;cur=found=spoken=-1;heard.clear();keys.clear();glide=drag=null;button.hidden=true;
     room.cam.position.set(...START);yaw=0;pitch=-.08;room.hand.reset();room.pilot(false);
+    audio.open();
     game.anguPause();line.className='';line.textContent='';help.className='';root.className='';root.hidden=false;doc.body.classList.add('below');
     requestAnimationFrame(()=>root.classList.add('on'))
   }
   function close(){
+    audio.close();
     open=false;room.hand.reset();room.send();room.rest();root.hidden=true;root.className='';doc.body.classList.remove('below');keys.clear()
   }
   function leave(){
@@ -437,6 +442,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
   }
   function hear(i){
     if(!open||found>=0||cur>=0||!ORDER[i])return;
+    audio.move('insert',VOICE[i]);
     cur=i;began=clock;step=0;seated=false;help.className='';go(VIEW.deck,.7)
   }
   function act(hit){
@@ -482,7 +488,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
   // One tape: the recorder beeps, he talks, the reel runs out, the cassette goes back.
   function run(name,seconds){
     const i=cur,n=++turn;until=clock+seconds;
-    Promise.resolve(say?.(name)).then(d=>{if(cur===i&&turn===n&&d>0)until=clock+d+.12}).catch(()=>{})
+    audio.line(name).then(d=>{if(cur===i&&turn===n&&d>0)until=clock+d+.12}).catch(()=>{})
   }
   function tape(dt){
     if(cur<0)return;
@@ -494,7 +500,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
       step++;
       if(step===1){line.textContent=__t(TAPE[cur]);line.className='on';run(VOICE[cur],reading(__t(TAPE[cur])))}
       else if(step===2){line.className='';run('cellar_runout',1.4)}
-      else{began=clock;room.pilot(false)}
+      else{began=clock;room.pilot(false);audio.move('eject')}
     }
     if(seated&&step<3)for(const h of room.reels[cur])h.rotation.y+=dt*(step===2?7:3.2);
     if(seated&&step>=3){
@@ -534,7 +540,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
         found=clock;root.classList.add('found');room.bring();help.textContent=prompt();help.className='on';
         go([c.x,c.y,c.z,VIEW.door[3],VIEW.door[4]],1.5);glide.start=clock+1.3
       }
-      if(found>=0&&spoken<0&&clock>found+4.1){spoken=clock+2.9;help.className='';line.textContent=__t('cellar.line');line.className='on';say?.('cellar_found')}
+      if(found>=0&&spoken<0&&clock>found+4.1){spoken=clock+2.9;help.className='';line.textContent=__t('cellar.line');line.className='on';audio.line('cellar_found')}
       if(found<0&&cur<0&&!help.className&&clock>Math.max(2.2,quiet)){help.textContent=prompt();help.className='on'}
       if(spoken>=0&&clock>spoken&&!root.classList.contains('dark')){root.classList.add('dark');line.className=''}
       cam.rotation.set(pitch,yaw,0,'YXZ');room.show();
