@@ -34,7 +34,7 @@
   "silver": "Silver",
   "gold": "Gold",
   "cellar_name": "The First Guest",
-  "cellar_condition": "Find all five tapes and take the stairs behind the bar",
+  "cellar_condition": "Read the cellar register and listen to all five tapes",
   "cellar_secret": "One door says PRIVATE."
  },
  "album": {
@@ -1263,9 +1263,9 @@
   "line_018": "Not collected",
   "line_019": "Not recorded",
   "line_020": "Only the hiss of the tape.",
-  "line_021": "✦ All five are here. The door behind the bar is open.",
+  "line_021": "✦ All five found. The PRIVATE door behind the bar in the 1F Lounge is open.",
   "line_023": "Tape {index} not yet recorded",
-  "line_024": "{count} more to find.",
+  "line_024": "{count} left. Once you have all five, look behind the lounge bar.",
   "line_025": "Havana's tapes　{count} / 5　·　{titles}{bonus}",
   "line_026": "Havana's tapes　{count} / 5　·　{title}\n{description}{bonus}{status}",
   "track": "0{index}　{title}",
@@ -1335,14 +1335,17 @@
   "credit_note": "Has not checked out.",
   "next": "A register and a tape deck sit on the crates. Drag to look, click to examine",
   "next_touch": "A register and a tape deck sit on the crates. Swipe to look, tap to examine",
-  "pick": "Click a tape to play it, or press 1 to 5",
-  "pick_touch": "Tap a tape to play it",
+  "pick": "Choose a tape or press 1–5",
+  "pick_touch": "Tap a tape or its number",
   "tape_1": "Testing. ...Alright. Opening day, nineteen twenty-eight. Band's playing. Sun's gone red over the water. I signed the book first. Figure I'll stay a night or two.",
   "tape_2": "The dining room's gone. Door's still there. Brick behind it. Nobody asked me. I set the table anyway.",
   "tape_3": "Walked out the front gate this morning. Counted my steps. Came back in through the lobby. Never turned around once. So I quit counting.",
   "tape_4": "Somebody has to keep the keys. Somebody has to tell the new ones good night. Wasn't supposed to be me. I was only passing through.",
   "tape_5": "If you're hearing this, you found all five. Means you look at things proper. ...I'd like to go home too, you know. Don't tell the staff.",
-  "book_first": "The register is still unread.",
-  "leave": "Go back up"
+  "book_first": "Read the register on the left",
+  "leave": "Go back up",
+  "heard": "Played {count} / 5",
+  "chapter": "Cellar notes",
+  "resume": "You can keep exploring after the credits. {count} more to reach 30 stamps."
  }
 }

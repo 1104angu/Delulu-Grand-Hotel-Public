@@ -51,7 +51,7 @@ export function createDeckAudio(say,tileStep){
   }
   // The hotel no longer updates its mixer downstairs. Use its stone samples here.
   const steps=[];
-  function footfall(n){
+  function footfall(n,distant=false){
     if(!active||!ctx||!tileStep||document.hidden)return;
     const i=[1,3,0,2,3,1,2][n-1];
     if(!steps[i]){
@@ -59,7 +59,7 @@ export function createDeckAudio(say,tileStep){
       steps[i]=ctx.createBuffer(1,samples.length,ctx.sampleRate);
       steps[i].copyToChannel(samples,0)
     }
-    play(steps[i],n===7 ? .49 : n%2 ? .41 : .36)
+    play(steps[i],distant ? (n===1 ? .19 : .24) : n===7 ? .49 : n%2 ? .41 : .36)
   }
   // These two recordings follow the glove's keyframes. Skip missed attacks
   // on a slow connection rather than letting a late latch hit the next line.

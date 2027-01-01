@@ -158,6 +158,9 @@ function askRestart(book){
  location.reload()
 }
 
+const hiddenAwards=new Set(['room','cat','cellar']);
+// Some legacy events still set flags without awarding a visible medal.
+const medalCount=rules=>rules.cards.filter(([id])=>rules.earned[id]).length;
 function createShare(ui,medal,preview){
  const {rules,make,text,button,$}=ui;
  const doc=document;
@@ -183,12 +186,12 @@ function createShare(ui,medal,preview){
    catch(e){if(e.name!=='AbortError')msg.textContent=__t("album.line_011")}
  });share.hidden=true;
  const msg=make('div','ang-sharemsg',overlay);msg.setAttribute('role','status');
- function count(){return Object.keys(rules.earned).length}
+ function count(){return medalCount(rules)}
  function refresh(){
    const stamp=JSON.stringify(rules.earned);if(painted===stamp)return;
    painted=stamp;tally.textContent=__t("album.line_021",{count:count(),total:rules.cards.length});mini.replaceChildren();
    for(const [id,tier,title] of rules.cards){
-     const won=!!rules.earned[id],name=!won&&['room','cat'].includes(id)?__t("album.line_012"):title;
+     const won=!!rules.earned[id],name=!won&&hiddenAwards.has(id)?__t("album.line_012"):title;
      const b=button(mini,'',()=>open());b.setAttribute('aria-label',name+'，'+(won?__t("album.line_013"):__t("album.line_014")));
      b.title=name;b.append(medal(id,tier,!won));text(b,'span',name)
    }
@@ -227,7 +230,7 @@ function createShare(ui,medal,preview){
    const paper=ctx.createLinearGradient(82,0,994,0);paper.addColorStop(0,'#e6cea5');paper.addColorStop(.42,'#fff1d1');paper.addColorStop(1,'#eedab5');
    rect(78,343,924,790,paper);stroke(87,352,906,772,'#996e40',2);
    rules.cards.forEach(([id,tier,name,desc],i)=>{
-     const y=379+Math.floor(i/2)*147,x=110+(i%2)*445,done=!!rules.earned[id],hidden=!done&&['room','cat'].includes(id);
+     const y=379+Math.floor(i/2)*147,x=110+(i%2)*445,done=!!rules.earned[id],hidden=!done&&hiddenAwards.has(id);
      if(i>=2){ctx.save();ctx.setLineDash([5,7]);ctx.strokeStyle='#92714b77';ctx.beginPath();ctx.moveTo(x,y-1);ctx.lineTo(x+407,y-1);ctx.stroke();ctx.restore()}
      ctx.drawImage(medal(id,tier,!done),x,y+11,96,96);
      type(hidden?'？？？':name,x+114,y+52,33,done?ink:'#715e47','left','bold',undefined,288);
@@ -270,12 +273,14 @@ function installAlbum(showcase,css){
  const make=(tag,cls,root)=>{const e=doc.createElement(tag);e.className=cls;root.append(e);return e};
  const text=(parent,tag,value)=>{const e=make(tag,'',parent);e.textContent=value;return e};
  const button=(parent,title,action)=>{const e=text(parent,'button',title);e.type='button';e.onclick=action;return e};
- const medalTier={"tv":"bronze","parade":"silver","sideB":"silver","hotel":"gold","pit":"bronze","nap":"bronze","safe":"gold","film":"silver","dream":"silver","clean":"gold","cat":"bronze","room":"gold"};
  function medal(id,tier,locked){
    const c=doc.createElement('canvas');c.width=c.height=168;c.className='ang-medal';c.setAttribute('aria-hidden','true');
    const ctx=c.getContext('2d');ctx.scale(2,2);ctx.translate(42,42);
-   const [lo,mid,hi,ink]=locked?['#b9a784','#e0d3b5','#f7edcf','#948265']:({
-     gold:['#996320','#ebbd5c','#fff4bc','#855016'],silver:['#55706d','#b5c9bc','#ffffe8','#385552'],bronze:['#97512d','#d38a56','#ffdb9b','#69351e']})[medalTier[id]];
+   // Use the tier on the card itself, including newly unlocked secret cards.
+   const [lo,mid,hi,ink]=locked?['#b9a784','#e0d3b5','#f7edcf','#948265']:
+     tier===__t('achievement.gold')?['#996320','#ebbd5c','#fff4bc','#855016']:
+     tier===__t('achievement.silver')?['#55706d','#b5c9bc','#ffffe8','#385552']:
+     ['#97512d','#d38a56','#ffdb9b','#69351e'];
    const grad=ctx.createLinearGradient(-20,-33,20,33);[lo,hi,mid,hi,mid,lo].forEach((x,i)=>grad.addColorStop(i/5,x));
    ctx.lineJoin=ctx.lineCap='round';ctx.lineWidth=1.8;ctx.strokeStyle=ink;ctx.fillStyle=ink;
    const line=(...pts)=>{ctx.beginPath();for(let n=0;n<pts.length;n+=2)ctx.lineTo(pts[n],pts[n+1]);ctx.stroke()};
@@ -360,10 +365,10 @@ function installAlbum(showcase,css){
  const panel=make('section','ang-ledger',nav.parentElement);panel.hidden=true;panel.setAttribute('aria-label',__t("achievement.line_038"));
  function draw(){
    panel.replaceChildren();
-   const count=Object.keys(rules.earned).length;
+   const count=medalCount(rules);
    const heading=make('div','ang-title',panel);text(heading,'span',__ui("achievement.line_039"));text(heading,'b',count+' / '+rules.cards.length);
    for(const [key,tier,name,condition] of rules.cards){
-     const done=rules.earned[key],secret=!done&&['room','cat','cellar'].includes(key),row=make('div','ang-row'+(done?' done':''),panel);
+     const done=rules.earned[key],secret=!done&&hiddenAwards.has(key),row=make('div','ang-row'+(done?' done':''),panel);
      row.append(medal(key,tier,!done));
      const mid=make('div','ang-copy',row);
      const nameBox=text(mid,'strong',secret?'？？？':name);text(nameBox,'small',tier);
