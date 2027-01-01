@@ -36,8 +36,25 @@ const css=`
 #cellar.dark button,#cellar.found button{display:none}
 body.below #game>:not(#scene):not(#cellar){visibility:hidden!important}
 `;
-const START=[0,1.55,.9],BOUND=[-2.25,2.25,-.95,1.15];
 const VIEW={book:[-.75,1.5,-1.08,0,-.92],deck:[.62,1.27,-.78,0,-.3],door:[0,0,0,Math.PI,.2]};
+const START=[0,1.55,.9],BOUND=[-1.45,1.45,-.95,1.15];
+// The room as data: what stands on what, what must stay inside what, and where a person may walk.
+// tests/cellar-scene.py measures the built room against this, so a moved prop cannot drift unnoticed.
+export const PLAN={
+  unit:'metre',up:'+y',front:'-z is the hive wall, +z is the stairs',
+  room:{x:[-2.6,2.6],y:[0,3.3],z:[-3,3.9]},
+  walk:{x:[BOUND[0],BOUND[1]],z:[BOUND[2],BOUND[3]],eye:START[1],body:.2},
+  landing:{y:1.19,z:[3.32,3.9],x:[-.6,.6]},
+  // hard: child rests on top of parent (gap under 5 mm) and its centre lies over the parent.
+  supports:[['crate-ledger','cellar-floor'],['crate-deck','cellar-floor'],['crate-west-1','cellar-floor'],['crate-west-3','cellar-floor'],['crate-east-1','cellar-floor'],['crate-east-2','cellar-floor'],['crate-east-3','cellar-floor'],['crate-stairs-1','cellar-floor'],['crate-stairs-2','cellar-floor'],['sack-0','cellar-floor'],['sack-1','cellar-floor'],['stairs-step-0','cellar-floor'],
+    ['crate-west-2','crate-west-1'],['ledger-cover','crate-ledger'],['ledger-block','ledger-cover'],['ledger-pages','ledger-block'],['deck-body','crate-deck'],['rack-base','crate-deck']],
+  // hard: the whole child lies within the parent's footprint.
+  within:[['ledger-cover','crate-ledger'],['deck-body','crate-deck'],['rack-base','crate-deck'],['crate-west-2','crate-west-1']],
+  // hard: solid props that may not pass through each other.
+  solids:['crate-ledger','crate-deck','crate-west-1','crate-west-3','crate-east-1','crate-east-2','crate-east-3','crate-stairs-1','crate-stairs-2','sack-0','sack-1'],
+  // soft: chosen for the picture, free to change.
+  views:VIEW,start:START,guest:{x:.27,z:3.44,faces:'-z',lean:.1}
+};
 export function createCellar({player,world,game,tapes,camera,touch,say,engine,face,vrm,storage=globalThis.localStorage}){
   const doc=document,style=doc.createElement('style');style.textContent=css;doc.head.append(style);
   const root=doc.createElement('div');root.id='cellar';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
@@ -112,7 +129,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     // The hive wall. Cells are separate so a few can be lit or emptied later.
     const hive=group(scene,'honeycomb');
     for(let r=0;r<8;r++)for(let c=0;c<14;c++){
-      const x=-2.42+c*.372+(r%2?.186:0),y=.28+r*.34;if(x>2.5)continue;
+      const x=-2.325+c*.372+(r%2?.186:0),y=.28+r*.34;if(Math.abs(x)>2.38)continue;
       const full=(r*7+c*13)%5!==0,m=put(hive,hex,'honeycomb-cell-'+r+'-'+c,x,y,-2.97+(full?.05:.015),.4,full?.1:.03,.4,full?['#b8792b','#a86a22','#c58a35'][(r+c)%3]:'#22150c');
       m.rotation.x=pi/2;m.rotation.y=pi/6
     }
@@ -126,10 +143,10 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     const crates=group(scene,'crates');
     const crate=(name,x,z,w,h,d,turn=0,y=0)=>{const m=box(crates,name,x,y+h/2,z,w,h,d,'#6a4a30');m.rotation.y=turn;return m};
     crate('crate-ledger',-.75,-1.75,1.05,.8,.85,.06);crate('crate-deck',.75,-1.78,1.25,.8,1.05,-.04);
-    crate('crate-west-1',-2.1,-2.3,.8,.7,.8,.2);crate('crate-west-2',-2.05,-2.32,.6,.5,.6,-.1,.7);crate('crate-west-3',-2.15,-1.1,.7,.55,.9,.05);
+    crate('crate-west-1',-2.1,-2.3,.8,.7,.8,.2);crate('crate-west-2',-2.1,-2.3,.56,.5,.56,.12,.7);crate('crate-west-3',-2.15,-1.1,.7,.55,.9,.05);
     crate('crate-east-1',2.1,-2.35,.8,.9,.8,-.15);crate('crate-east-2',2.12,-.6,.75,.6,.75,.3);crate('crate-east-3',2.1,.5,.6,.45,.6,-.2);
     crate('crate-stairs-1',-1.6,2.9,.9,.75,.9,.1);crate('crate-stairs-2',1.55,3.1,.8,1,.8,-.1);
-    for(const [i,x,z] of [[0,-1.5,-2.5],[1,1.75,1.7]]){const s=put(crates,round,'sack-'+i,x,.28,z,.55,.56,.5,'#7a6a4e');s.rotation.z=.12}
+    for(const [i,x,z] of [[0,-2.05,.25],[1,1.75,1.7]]){const s=put(crates,round,'sack-'+i,x,.311,z,.55,.56,.5,'#7a6a4e');s.rotation.z=.12}
     // One bulb.
     const cord=box(scene,'bulb-cord',0,2.95,-1.25,.012,.7,.012,'#1a1512');cord.material.side=0;
     const bulb=new Mesh(new engine.Cylinder(.045,.03,.1,16),new Material({color:'#ffd9a0',toneMapped:false}));bulb.name='bulb';bulb.position.set(0,2.56,-1.25);scene.add(bulb);
@@ -156,7 +173,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     doc.fonts?.load?.('84px "Cellar Hand"').then(()=>pages.redraw()).catch(()=>{});
 
     // Havana's tape deck, as it stood in the room upstairs. Origin: front lower edge.
-    const unit=group(scene,'rojo');unit.position.set(.58,.8,-1.86);unit.rotation.y=-.04;
+    const unit=group(scene,'rojo');unit.position.set(.58,.793,-1.86);unit.rotation.y=-.04;
     const honey='#d4ab6d',ebony='#201c1a',metal='#363431',bronze='#875632',grain='#7b4329';
     const body=bevel(unit,'deck-body',.107,.185,-.18,.716,.356,.268,.016,grain);
     const rail=(n,x,y,w,h)=>box(unit,'deck-face-'+n,x,y,-.023,w,h,.056,metal);
@@ -175,7 +192,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     for(const s of [-1,1])box(door,'cassette-door-side',s*.134,.091,.008,.014,.18,.05,bronze);
     box(door,'cassette-door-sill',0,.009,.008,.262,.018,.052,ebony);box(door,'cassette-door-lip',0,.024,.035,.274,.046,.009,'#654128');
     const rackX=.326;
-    bevel(unit,'rack-base',rackX,.017,.244,.269,.031,.217,.006,grain);
+    bevel(unit,'rack-base',rackX,.0225,.244,.269,.031,.217,.006,grain);
     const dock=i=>[rackX,.105+i*.008,.326-.041*i];
     for(let i=0;i<5;i++){const [x,,z]=dock(i);box(unit,'rack-slot-'+i,x,.025+i*.004,z,.25,.01+i*.008,.037,ebony)}
     for(const s of [-1,1])bevel(unit,'rack-side',rackX+s*.13,.049,.244,.012,.075,.214,.004,grain);
@@ -207,7 +224,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
           h.resetNormalizedPose();
           const set=(name,x,y,z)=>{const b=h.getNormalizedBoneNode(name);b&&b.rotation.set(x,y,z)};
           // Leaning on the frame: arms folded low, weight on one leg, head tipped down.
-          set('leftUpperArm',.5,0,-1.12);set('rightUpperArm',.55,0,1.12);
+          set('leftUpperArm',-.38,0,-1.12);set('rightUpperArm',-.42,0,1.12);
           set('leftLowerArm',0,1.9,0);set('rightLowerArm',0,-1.75,0);
           set('spine',.03,0,0);set('neck',.14,.12,0);set('head',.1,.14,0);
           set('rightUpperLeg',0,0,.1);set('rightLowerLeg',.12,0,0);
@@ -236,6 +253,8 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
       kept.parent?.add(g);g.position.copy(kept.position);g.rotation.copy(kept.rotation);g.visible=kept.visible;
       try{v.update(0)}catch{}g.updateMatrixWorld(true);under.visible=false
     }
+    // Debug only: the floor a person can stand on.
+    const zone=new Mesh(unitPlane,new Material({color:'#35d07f',toneMapped:false,transparent:true,opacity:.45,depthWrite:false}));zone.name='debug-walk-area';zone.rotation.x=-pi/2;zone.scale.set(BOUND[1]-BOUND[0],BOUND[3]-BOUND[2],1);zone.position.set((BOUND[0]+BOUND[1])/2,.02,(BOUND[2]+BOUND[3])/2);zone.visible=false;scene.add(zone);
     const was=renderer.autoClear;
     return {
       scene,cam,cassettes,reels,dock,bring,send,
@@ -248,10 +267,27 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
       },
       show(){
         const c=renderer.domElement,ratio=c.clientWidth/Math.max(1,c.clientHeight);
-        if(cam.aspect!==ratio){cam.aspect=ratio;cam.fov=ratio<1.2?78:60;cam.updateProjectionMatrix()}
+        if(cam.aspect!==ratio){cam.aspect=ratio;if(!cam.userData.fixed)cam.fov=ratio<1.2?78:60;cam.updateProjectionMatrix()}
         renderer.autoClear=true;renderer.render(scene,cam)
       },
-      rest(){renderer.autoClear=was}
+      rest(){renderer.autoClear=was},
+      // Every named part as it actually stands: world box, and for boxes their footprint.
+      measure(){
+        scene.updateMatrixWorld(true);const out={},p=vec(0,0,0);
+        scene.traverse(o=>{
+          if(!o.isMesh||!o.name)return;
+          o.geometry.boundingBox||o.geometry.computeBoundingBox();const b=o.geometry.boundingBox,lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];
+          for(let i=0;i<8;i++){p.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(o.matrixWorld);[p.x,p.y,p.z].forEach((v,k)=>{lo[k]=Math.min(lo[k],v);hi[k]=Math.max(hi[k],v)})}
+          const e=o.matrixWorld.elements,c=p.setFromMatrixPosition(o.matrixWorld);
+          // Footprint: centre, half extents along the part's own x and z, and its turn about y.
+          const foot={x:c.x,z:c.z,hx:Math.hypot(e[0],e[2])*(b.max.x-b.min.x)/2,hz:Math.hypot(e[8],e[10])*(b.max.z-b.min.z)/2,turn:Math.atan2(-e[2],e[0])};
+          (out[o.name]??=[]).push({lo,hi,foot})
+        });
+        return out
+      },
+      wire(on){for(const m of mats.values())m.wireframe=!!on},
+      lens(fov,far){cam.fov=fov;cam.far=far||30;cam.updateProjectionMatrix();cam.userData.fixed=fov!==60},
+      area(on){zone.visible=!!on}
     }
   }
 
@@ -368,7 +404,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
         if(u>=1)glide=null
       }else if(found<0){
         yaw+=(keys.has('ArrowLeft')-keys.has('ArrowRight'))*dt*1.7;
-        pitch=Math.max(-1.2,Math.min(1.05,pitch+(keys.has('ArrowUp')-keys.has('ArrowDown'))*dt));
+        const tilt=(keys.has('ArrowUp')-keys.has('ArrowDown'))*dt;if(tilt)pitch=Math.max(-1.2,Math.min(1.05,pitch+tilt));
         const f=(keys.has('KeyW')-keys.has('KeyS'))*1.5*dt,r=(keys.has('KeyD')-keys.has('KeyA'))*1.5*dt;
         if(f||r){
           c.x=Math.max(BOUND[0],Math.min(BOUND[1],c.x+r*Math.cos(yaw)-f*Math.sin(yaw)));
@@ -392,6 +428,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     act,hear,leave,
     // For looking at the last picture without playing through.
     meet(){if(open){room.bring();yaw=Math.PI;pitch=.2;glide=null}},
-    debugCam(v){if(open){room.cam.position.set(v[0],v[1],v[2]);yaw=v[3];pitch=v[4];glide=null}}
+    debugCam(v){if(open){room.cam.position.set(v[0],v[1],v[2]);yaw=v[3];pitch=v[4];glide=null}},
+    get room(){return room}
   }
 }
