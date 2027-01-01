@@ -153,3 +153,4 @@ body:not(.touch) #guest-guide{width:min(calc(746px * var(--tz,1)),90vw)}
 #ending .roll q{grid-column:2/-1;quotes:none;color:#d5ddd3c9;font-size:.86em;line-height:1.65;letter-spacing:.03em;padding-top:.35em;text-wrap:pretty}
 #ending .roll .guests{padding:14px 0}
 #ending .roll .guests ul{margin-top:1.5vh}
+.touch .start-panel :is(.sound-note,.instructions){background:#0d0a08b8;box-shadow:0 0 0 6px #0d0a08b8;border-radius:3px;color:#f4e6c8}.touch .start-panel .sound-note{margin-bottom:12px}.touch #lobby-music{font-size:13px;padding:5px 9px}.touch .hud .timer b{font-size:12px}

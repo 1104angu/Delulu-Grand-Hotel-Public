@@ -75,9 +75,6 @@
 | `assets/cellar/doorway.mp4`、`.webm`、`.webp` | 約 5 秒。哈瓦那的剪影靠在地下室門邊，抬一下帽沿。沒有字 |
 | `assets/sounds/havana/cellar_found.wav` | 哈瓦那：...So you found it. 字幕 cellar.line |
 | `assets/tv/local-program.mp4` | 約 37.25 秒。兩台電視共用的麵包店、照相館、博物館、海濱度假屋、社區大學與哈瓦那節目。店招和黑板在影片內，抽樣未見燒錄對白。廣播字幕見 radio。 |
-| `assets/tv/spy-mobile.mp4` | 約 13 秒。哈瓦那紅黑諜戰動畫。抽樣未見固定台詞字幕。 |
-| `assets/tv/spy.mp4` | 約 13 秒。哈瓦那紅黑諜戰動畫。抽樣未見固定台詞字幕。 |
-| `assets/tv/spy.webm` | 約 13 秒。哈瓦那紅黑諜戰動畫。抽樣未見固定台詞字幕。 |
 | `assets/tv/velvet-mobile.mp4` | 約 18.5 秒。放映廳短片：鏡頭慢慢走向一個拿攝影機的觀眾，他側頭看過來，黑場。沒有字，不用翻譯。 |
 | `assets/tv/velvet.mp4` | 約 18.5 秒。放映廳短片：鏡頭慢慢走向一個拿攝影機的觀眾，他側頭看過來，黑場。沒有字，不用翻譯。 |
 | `assets/tv/velvet.webm` | 約 18.5 秒。放映廳短片：鏡頭慢慢走向一個拿攝影機的觀眾，他側頭看過來，黑場。沒有字，不用翻譯。 |
