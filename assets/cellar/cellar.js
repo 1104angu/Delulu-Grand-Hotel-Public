@@ -2,6 +2,7 @@
 // Below is a cellar: the hotel's first register, his tape deck, and then the first guest on the stairs.
 // Every mesh is named so its surface can be painted later without touching this file.
 import {t as __t, onLanguage} from '../locales/i18n.js';
+import {createTapeHand} from './tape-hand.js';
 export const SEEN='delulu-public.cellar.1',DOOR=[2,1.05,28];
 export const ORDER=['laundry','brick','sea','night','roof'];
 const TITLE=['tapes.laundry_title','tapes.brick_title','tapes.sea_title','tapes.night_title','tapes.roof_title'];
@@ -159,8 +160,8 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     box(book,'ledger-cover',0,.012,0,.66,.024,.44,'#4a2519');
     box(book,'ledger-block',0,.034,0,.62,.022,.41,'#d9c79f');
     const pages=paint(1240,820,(c,w,h)=>{
-      c.fillStyle='#efe0b8';c.fillRect(0,0,w,h);c.fillStyle='#d9c79f';c.fillRect(w/2-3,0,6,h);
-      c.strokeStyle='#8f7f6266';c.lineWidth=2;for(let y=150;y<h-40;y+=58){c.beginPath();c.moveTo(50,y);c.lineTo(w/2-40,y);c.moveTo(w/2+40,y);c.lineTo(w-50,y);c.stroke()}
+      c.fillStyle='#ebe9eb';c.fillRect(0,0,w,h);c.fillStyle='#d9c79f';c.fillRect(w/2-3,0,6,h);
+      c.strokeStyle='#80696877';c.lineWidth=2;for(let y=150;y<h-40;y+=58){c.beginPath();c.moveTo(50,y);c.lineTo(w/2-40,y);c.moveTo(w/2+40,y);c.lineTo(w-50,y);c.stroke()}
       c.fillStyle='#3a2a1c';c.textBaseline='alphabetic';
       c.font='26px Georgia,"Noto Serif TC",PMingLiU,serif';c.textAlign='center';c.fillText(__t('cellar.book_title'),w/4,92,w/2-110);
       c.textAlign='left';c.font='30px Georgia,serif';c.fillText('001',64,198);
@@ -206,8 +207,113 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
       for(const m of [shell,label]){m.userData.action='tape';m.userData.tape=i;targets.push(m)}
       reels.push(hubs);return g
     });
+    const hand=createTapeHand({Scene,Mesh,Plane,round,mat,honey,vec,unit,door,cassettes,dock});
     body.userData.action='deck';targets.push(body);
     unit.traverse(o=>{if(o.isMesh&&!o.userData.action){o.userData.action='deck';targets.push(o)}});
+
+    // Reuse the original colours until the corresponding painted surface is ready.
+    // A colour may be shared by unrelated parts (e.g. the trim and the case).
+    const images=new Map(),maps=new Map(),mirror=1002; // THREE.MirroredRepeatWrapping
+    function loadMap(file,u,v,angle,top){
+      // UV variants share one decode and one Three.js texture source.
+      if(!images.has(file))images.set(file,new Promise(resolve=>{
+        const img=new Image();
+        img.onload=()=>resolve(new Texture(img));
+        img.onerror=()=>resolve(null);
+        img.src=new URL('./textures/'+file+'.webp',import.meta.url).href
+      }));
+      const id=[file,u,v,angle,top].join(':');
+      if(!maps.has(id))maps.set(id,images.get(file).then(source=>{
+        if(!source)return null;
+        const map=source.clone();
+        map.colorSpace=Space;map.anisotropy=4;
+        map.center.set(.5,top?1:.5);map.rotation=angle;map.repeat.set(u,v);
+        if(Math.abs(u)>1)map.wrapS=mirror;
+        if(Math.abs(v)>1&&!top)map.wrapT=mirror;
+        map.needsUpdate=true;textures.push(map);
+        return map
+      }));
+      return maps.get(id)
+    }
+    function surface(base,file,{tint=0xffffff,rough=.88,metal=0,bump=0,glow=0,u=1,v=1,angle=0,top=false}={}){
+      const key=[base.id,file,u,v,angle,top,tint,rough,metal,bump,glow].join(':');
+      if(mats.has(key))return mats.get(key);
+      const m=base.clone();
+      mats.set(key,m);
+      loadMap(file,u,v,angle,top).then(map=>{
+        if(!map)return;
+        m.map=map;m.color.set(tint);m.roughness=rough;m.metalness=metal;
+        if(bump){m.bumpMap=map;m.bumpScale=bump}
+        if(glow){m.emissiveMap=map;m.emissive.set(0xffbc6b);m.emissiveIntensity=glow}
+        m.toneMapped=false;m.needsUpdate=true
+      });
+      return m
+    }
+    // Use the built-in face groups, leaving shared geometry, UVs and pick targets intact.
+    const lid=(sides,upper)=>[sides,sides,upper,sides,sides,sides];
+    function finish(o){
+      const n=o.name,base=o.material,coat=(file,opts)=>surface(base,file,opts);
+      const wood={rough:.52},alloy={rough:.42,metal:.28};
+      if(n==='cellar-floor')return coat('flags',{bump:.016,rough:.81});
+      if(n==='cellar-ceiling')return coat('ceiling',{u:2.5,v:2.7,bump:.007});
+      if(n==='cellar-wall-honeycomb')return coat('wax',{u:3,v:2,tint:0x947873});
+      if(n.startsWith('cellar-wall-')){
+        const side=n.slice('cellar-wall-'.length);
+        return coat(side==='west'?'limewash':'limewash-'+side,{bump:.017})
+      }
+      if(n.startsWith('cellar-joist-'))return coat('varnish',{u:3,v:.25,rough:.78});
+      if(n.startsWith('honeycomb-cell-')){
+        // A cylinder's cap starts at three o'clock. Orient the painted wax lip to the six corners.
+        const [row,col]=n.split('-').slice(-2).map(Number),empty=base===mats.get('#22150c');
+        const variant=(row*11+col*7+row*col)%6;
+        const rim=coat('wax',{u:3,v:.3,tint:0xc28d63});
+        const seal=(row+col*3+row*col)%5<2?'honey':'amber';
+        const cap=coat(empty?'hollow':seal,{
+          angle:pi/6+variant*pi/3,u:1.087,v:1.087,rough:empty ? .92 : .55,bump:.003,
+          glow:empty?0:.017,tint:empty?0xb3a5a0:[0xa79b91,0x998a7f,0xc0b3a7][(row+col)%3]
+        });
+        return [rim,cap,rim]
+      }
+      if(n.startsWith('stairs-step-')){
+        // Keep the pale lip the same width on every tread, including the deep landing.
+        return lid(coat('step',{top:true,v:o.scale.y/.46,tint:0x8f8687,bump:.005}),
+                   coat('step',{top:true,v:o.scale.z/.55,bump:.007}))
+      }
+      if(n.startsWith('stairs-rail-'))return lid(coat('varnish',{...wood,u:2,v:.2}),
+                                              coat('varnish',{...wood,u:2,v:.2,angle:pi/2}));
+      if(n.startsWith('door-frame-'))return coat('varnish',{...wood,angle:n.endsWith('top')?0:pi/2,v:.25});
+      if(n.startsWith('crate-')){
+        // Contact shading on the two work surfaces comes from the measured support footprints.
+        const top=n==='crate-ledger'?'lid-ledger':n==='crate-deck'?'lid-deck':'lid';
+        const side=n.endsWith('-2')?'lid':'crate';
+        return lid(coat(side,{u:n.startsWith('crate-east')?-1:1,bump:.006}),coat(top,{bump:.004}))
+      }
+      if(n.startsWith('sack-')){
+        const end=coat('burlap',{u:4,v:4,bump:.002});
+        return [coat('burlap',{u:12,v:4,bump:.002}),end,end]
+      }
+      if(n==='ledger-cover')return coat('oxblood',{rough:.65});
+      if(n==='ledger-block')return coat('leaves');
+      if(n==='ledger-pen')return coat('pen',{angle:pi/2,rough:.34});
+      if(n==='deck-body'||n.startsWith('deck-trim-')||n==='rack-base'||n==='rack-side')
+        return coat('walnut',{...wood,angle:o.scale.y>o.scale.x?pi/2:0});
+      if(n.startsWith('deck-face-')||n==='deck-well')
+        return coat('steel',{rough:.58,metal:.18,tint:n==='deck-well'?0x766e74:0xffffff});
+      if(n==='deck-speaker')return coat('grille',{u:2,v:2,bump:.0007});
+      if(n==='deck-meter')return coat('meter');
+      if(n==='deck-speaker-frame'||n==='cassette-door-side')return coat('bronze',alloy);
+      if(n==='deck-spindle-cap'||n.startsWith('deck-knob-cap-'))return coat('brass',alloy);
+      if(n==='deck-spindle'||n.startsWith('deck-knob-'))return coat('bakelite',{rough:.37});
+      if(n.startsWith('deck-key-'))return coat(n==='deck-key-0'?'record':'ivory',{rough:.48});
+      if(n==='cassette-door-sill'||n==='cassette-door-lip'||n.startsWith('rack-slot-'))
+        return coat('varnish',wood);
+      if(n.startsWith('cassette-shell-'))return coat('shell',{rough:.54});
+    }
+    scene.traverse(o=>{
+      if(!o.isMesh)return;
+      const material=finish(o);
+      if(material)o.material=material
+    });
 
     // The first guest. He is borrowed from upstairs and handed back afterwards.
     const shadow=new Material({color:'#0a0706',toneMapped:false});
@@ -223,11 +329,18 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
         try{
           h.resetNormalizedPose();
           const set=(name,x,y,z)=>{const b=h.getNormalizedBoneNode(name);b&&b.rotation.set(x,y,z)};
-          // Leaning on the frame: arms folded low, weight on one leg, head tipped down.
-          set('leftUpperArm',-.38,0,-1.12);set('rightUpperArm',-.42,0,1.12);
-          set('leftLowerArm',0,1.9,0);set('rightLowerArm',0,-1.75,0);
-          set('spine',.03,0,0);set('neck',.14,.12,0);set('head',.1,.14,0);
-          set('rightUpperLeg',0,0,.1);set('rightLowerLeg',.12,0,0);
+          // Lean the jacket against the inside front edge of the west jamb (x = -.5, z = 3.81).
+          // Move only the normalized rig. send() restores the hotel's pose and transform.
+          const hips=h.getNormalizedBoneNode('hips');
+          if(hips){hips.position.x+=.600095;hips.position.z-=.23917}
+          set('hips',0,0,-.1);set('spine',.044,.145,-.226);
+          set('neck',.16,-.15,.122);set('head',.13,.05,.339);
+          // Fold the arms across the chest.
+          set('leftUpperArm',-.73,0,-1.6);set('leftLowerArm',0,-1.31,-1.125);set('leftHand',-.14,-.28,-.87);
+          set('rightUpperArm',-.69,0,1.337);set('rightLowerArm',0,1.88,1.12);set('rightHand',-.22,.69,.55);
+          // Weight on the right sole, left toe resting across it.
+          set('leftUpperLeg',-.29,0,-.175);set('leftLowerLeg',.299,0,-.37);set('leftFoot',.88,-.24,.623);
+          set('rightUpperLeg',-.03,0,-.127);set('rightLowerLeg',.068,0,.045);set('rightFoot',-.038,.135,.07);
           v.update(0)
         }catch(err){console.warn('Cellar pose',err)}
       }
@@ -257,7 +370,7 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     const zone=new Mesh(unitPlane,new Material({color:'#35d07f',toneMapped:false,transparent:true,opacity:.45,depthWrite:false}));zone.name='debug-walk-area';zone.rotation.x=-pi/2;zone.scale.set(BOUND[1]-BOUND[0],BOUND[3]-BOUND[2],1);zone.position.set((BOUND[0]+BOUND[1])/2,.02,(BOUND[2]+BOUND[3])/2);zone.visible=false;scene.add(zone);
     const was=renderer.autoClear;
     return {
-      scene,cam,cassettes,reels,dock,bring,send,
+      scene,cam,cassettes,reels,dock,hand,bring,send,
       write(){pages.redraw()},
       pilot(on){pilot.material=on?lit:dim},
       pick(x,y){
@@ -305,12 +418,12 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
     if(open||!near||!tapes.complete||!playing())return;
     try{room??=build()}catch(err){console.error('Cellar unavailable',err);return}
     open=true;clock=last=quiet=0;read=seated=false;cur=found=spoken=-1;heard.clear();keys.clear();glide=drag=null;button.hidden=true;
-    room.cam.position.set(...START);yaw=0;pitch=-.08;room.cassettes.forEach((g,i)=>g.position.set(...room.dock(i)));room.pilot(false);
+    room.cam.position.set(...START);yaw=0;pitch=-.08;room.hand.reset();room.pilot(false);
     game.anguPause();line.className='';line.textContent='';help.className='';root.className='';root.hidden=false;doc.body.classList.add('below');
     requestAnimationFrame(()=>root.classList.add('on'))
   }
   function close(){
-    open=false;room.send();room.rest();root.hidden=true;root.className='';doc.body.classList.remove('below');keys.clear()
+    open=false;room.hand.reset();room.send();room.rest();root.hidden=true;root.className='';doc.body.classList.remove('below');keys.clear()
   }
   function leave(){
     if(!open||found>=0)return;
@@ -373,18 +486,22 @@ export function createCellar({player,world,game,tapes,camera,touch,say,engine,fa
   }
   function tape(dt){
     if(cur<0)return;
-    const g=room.cassettes[cur],home=room.dock(cur),slot=[0,.206,-.022],t=clock-began;
-    if(!seated&&t>=.8){seated=true;step=0;room.pilot(true);run('cellar_beep',1.2)}
+    // Same rhythm as the right glove in assets/angu/room.js (insertMS and returnMS).
+    const t=clock-began,insert=3.72,withdraw=2.15;
+    if(!seated)room.hand.loadPose(cur,Math.min(1,t/insert));
+    if(!seated&&t>=insert){seated=true;step=0;room.pilot(true);run('cellar_beep',1.2)}
     if(seated&&step<3&&clock>until){
       step++;
       if(step===1){line.textContent=__t(TAPE[cur]);line.className='on';run(VOICE[cur],reading(__t(TAPE[cur])))}
       else if(step===2){line.className='';run('cellar_runout',1.4)}
       else{began=clock;room.pilot(false)}
     }
-    const back=seated&&step>=3?ease((clock-began)/.6):0,u=seated?1-back:ease(t/.8);
-    g.position.set(home[0]+(slot[0]-home[0])*u,home[1]+(slot[1]-home[1])*u+Math.sin(Math.PI*u)*.09,home[2]+(slot[2]-home[2])*u+Math.sin(Math.PI*u)*.05);
     if(seated&&step<3)for(const h of room.reels[cur])h.rotation.y+=dt*(step===2?7:3.2);
-    if(back>=1){g.position.set(...home);heard.add(cur);cur=-1;quiet=clock+.8;help.className=''}
+    if(seated&&step>=3){
+      const back=Math.min(1,(clock-began)/withdraw);
+      room.hand.loadPose(cur,1-back);
+      if(back>=1){heard.add(cur);cur=-1;quiet=clock+.8;help.className=''}
+    }
   }
   return {
     get open(){return open},
