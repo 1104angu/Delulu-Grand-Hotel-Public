@@ -55,7 +55,6 @@
 | `assets/cards/triple-7741dd45.webp` | 禁男島的粉紅三夜：Melongeno。未見主要文字 |
 | `assets/cards/wall-0f611d18.webp` | 相馬大輔。未見主要文字 |
 | `assets/cards/wash-f8940232.webp` | 元老院肥皂案。未見主要文字 |
-| `assets/rohe-stage-4014480545.png` | 羅赫舞台圖卡底圖，未見主要文字。 |
 | `assets/angu/forest.webp` | 窗外森林照片，未見主要文字。 |
 | `assets/tapes/back.jpg` | 卡帶背面。封面圖案無主要文字，卷名由程式繪製。 |
 | `assets/tapes/brick.jpg` | 空桌。封面圖案無主要文字，卷名由程式繪製。 |
