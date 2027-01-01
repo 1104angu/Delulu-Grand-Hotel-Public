@@ -30,6 +30,12 @@ assert.match(t('cards.preserve_intro'),/薇絲珀.*開幕還早/);
 assert.equal(Object.keys(dict.tapeVoice).length,Object.values(tapeCaptions).flat().length);
 assert.equal(t('route.guest_room',{name:'$& {name}'}),'207　·　$& {name} 的房間　·　點床小睡一下');
 assert(!html('route.guest_room',{name:'<b>'}).includes('<b>'));
+const laundryNames={'zh-TW':'曬痕',en:'Sun-Faded',ja:'日焼けの跡',ko:'햇살의 흔적'};
+function checkLaundryTitle(code) {
+  for(const key of ['tapes.laundry_title','tapes.laundry_gramophone_title','tapes.line_015'])
+    assert.equal(t(key),laundryNames[code],code+' '+key);
+}
+checkLaundryTitle('zh-TW');
 for(const code of languages.slice(1)) {
   const patch=JSON.parse(read('assets/locales/'+code+'.json'));
   const slots=str=>(str.match(/\{\w+\}/g)||[]).sort();
@@ -39,6 +45,7 @@ for(const code of languages.slice(1)) {
     if(text)assert.deepEqual(slots(text),slots(dict[area][id].text),area+'.'+id);
   }
   await selectLanguage(code);
+  checkLaundryTitle(code);
   const batName={en:'Vesper',ja:'ヴェスパー',ko:'베스퍼'}[code];
   for(const key of ['stamp.preserve_name','cards.preserve_intro']) assert.ok(t(key).includes(batName),code+' '+key);
   if (!patch.start?.title) assert.equal(t('start.title'),dict.start.title.text);

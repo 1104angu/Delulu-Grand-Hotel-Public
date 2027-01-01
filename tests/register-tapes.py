@@ -45,6 +45,7 @@ with sync_playwright() as pw:
     page.wait_for_function('document.querySelector("#folio").hidden')
     page.wait_for_function('__registerTest().deck.aim()', timeout=10000)
     page.keyboard.press('e')
+    page.wait_for_function("""document.querySelector('#tape-toast')?.getAttribute('aria-label') === '曬痕'""", timeout=8000)
     page.wait_for_function("!document.querySelector('.ang-click').hidden", timeout=8000)
     assert page.evaluate("localStorage.getItem('delulu-public.collectibles.rohe.red-sun')") == '1'
 
@@ -53,7 +54,7 @@ with sync_playwright() as pw:
         page.click('.tape-tab')
         assert page.evaluate("document.querySelector('.tape-tab small').textContent") == '5/5'
         assert page.evaluate("document.querySelectorAll('.tape-strip canvas').length") == 5
-        assert '紅太陽' in page.evaluate("document.querySelector('.tape-track h3').textContent")
+        assert '曬痕' in page.evaluate("document.querySelector('.tape-track h3').textContent")
         page.keyboard.press('m')
         assert page.evaluate("""Array.from(document.querySelectorAll('#guest-map nav button'))
             .filter(b=>b.offsetWidth).map(b=>b.textContent)""") == ['1F', '2F', '3F']
