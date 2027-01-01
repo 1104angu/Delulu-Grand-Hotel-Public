@@ -128,7 +128,7 @@ function hotelRules(storage,announce,localKey='delulu-public.angu.achievements.1
     atDoor(level,room,pos){return level===3&&room==='screening'&&pos.z>25.75&&Math.abs(pos.x)<1.1},
     visit(collection){if(!this.canEnter(collection))return false;win('room');return true},
     get saved(){return saved},
-    get progress(){return {tv:[tvBest,100],parade:[best,4],sideB:[taken,5],hotel:[stamps,32],pit:[0,1],nap:[0,1],safe:[0,1],film:[photos,6],dream:[smoke,2],clean:[0,1],cat:[0,1],room:[0,1]}}
+    get progress(){return {tv:[tvBest,100],parade:[best,4],sideB:[taken,5],hotel:[stamps,32],pit:[0,1],nap:[0,1],safe:[0,1],film:[photos,6],dream:[smoke,2],clean:[0,1],cellar:[0,1],cat:[0,1],room:[0,1]}}
   }
 }
 
@@ -335,11 +335,11 @@ function installAlbum(showcase,css){
    const count=Object.keys(rules.earned).length;
    const heading=make('div','ang-title',panel);text(heading,'span',__ui("achievement.line_039"));text(heading,'b',count+' / '+rules.cards.length);
    for(const [key,tier,name,condition] of rules.cards){
-     const done=rules.earned[key],secret=!done&&['room','cat'].includes(key),row=make('div','ang-row'+(done?' done':''),panel);
+     const done=rules.earned[key],secret=!done&&['room','cat','cellar'].includes(key),row=make('div','ang-row'+(done?' done':''),panel);
      row.append(medal(key,tier,!done));
      const mid=make('div','ang-copy',row);
      const nameBox=text(mid,'strong',secret?'？？？':name);text(nameBox,'small',tier);
-     text(mid,'div',secret?(key==='room'?__t("achievement.line_040"):__t("achievement.line_041")):condition);
+     text(mid,'div',secret?(key==='room'?__t("achievement.line_040"):key==='cellar'?__t("achievement.cellar_secret"):__t("achievement.line_041")):condition);
      const [n,max]=rules.progress[key];
      const end=make('div','ang-state',row);
      if(done){text(end,'b',__t("achievement.line_042"));text(end,'time',new Date(done).toLocaleDateString(__lang))}

@@ -24,7 +24,7 @@ function __stampNames(record) {
   }
 }
 import {createVera as __createVera} from "./angu/vera.js?vera=4";
-import * as __angu from "./angu/room.js?angu=14";
+import * as __angu from "./angu/room.js?angu=15";
 import {createOfficePuzzle as __createPuzzle} from "./office/puzzle.js?v=4";
 import {createKeyhole as __createKeyhole} from "./cinema/keyhole.js?v=3";
 import {createCellar as __createCellar} from "./cellar/cellar.js?v=4";

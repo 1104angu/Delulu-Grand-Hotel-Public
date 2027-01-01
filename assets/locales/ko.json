@@ -34,7 +34,8 @@
   "silver": "은",
   "gold": "금",
   "cellar_name": "첫 번째 투숙객",
-  "cellar_condition": "테이프 다섯 개를 모아 바 뒤 계단을 내려간다"
+  "cellar_condition": "테이프 다섯 개를 모아 바 뒤 계단을 내려간다",
+  "cellar_secret": "PRIVATE라고 적힌 문이 하나 있다."
  },
  "album": {
   "line_001": "투숙객 업적",

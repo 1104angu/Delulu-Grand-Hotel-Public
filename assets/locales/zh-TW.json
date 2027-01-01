@@ -3775,6 +3775,10 @@
     "cellar_condition": {
       "text": "找齊五捲錄音帶，走下吧台後面的樓梯",
       "note": "地下室・錄音帶"
+    },
+    "cellar_secret": {
+      "text": "有一扇門，寫著 PRIVATE。",
+      "note": "成就・未解鎖時的提示"
     }
   },
   "retry": {

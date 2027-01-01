@@ -34,7 +34,8 @@
   "silver": "銀",
   "gold": "金",
   "cellar_name": "最初の宿泊客",
-  "cellar_condition": "テープを五本そろえ、バーの奥の階段を下りる"
+  "cellar_condition": "テープを五本そろえ、バーの奥の階段を下りる",
+  "cellar_secret": "PRIVATE と書かれた扉がある。"
  },
  "album": {
   "line_001": "宿泊者の実績",

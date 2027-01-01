@@ -34,7 +34,8 @@
   "silver": "Silver",
   "gold": "Gold",
   "cellar_name": "The First Guest",
-  "cellar_condition": "Find all five tapes and take the stairs behind the bar"
+  "cellar_condition": "Find all five tapes and take the stairs behind the bar",
+  "cellar_secret": "One door says PRIVATE."
  },
  "album": {
   "line_001": "Guest Achievements",
