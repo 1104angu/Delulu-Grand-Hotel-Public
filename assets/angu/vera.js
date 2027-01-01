@@ -1,4 +1,4 @@
-// Vera rides in the east car. Cabin space: +X screen right from the lobby,
+// A bat rides in the east car (the original edition's Vera, without her hair, bow and ribbon). Cabin space: +X screen right from the lobby,
 // +Y up, +Z toward the doors. Positions in metres, time in seconds.
 const pi=Math.PI, sin=Math.sin, cos=Math.cos;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -167,7 +167,7 @@ function sculpt(T,parent,name,make,dynamic=false){
 }
 function character(T,root){
  const neck=new T.Group();root.add(neck);neck.position.set(0,3.95,6.32);
- const black=0x211929,fur=0x66516f,lavender=0xad8eaa,petal=0xea95b1;
+ const black=0x1e1915,fur=0x4a4037,lavender=0x766557,petal=0xa27856;
  const feet=new T.Group();root.add(feet);feet.name='Vera • feet';
  sculpt(T,feet,'Vera • claws',({ell,tube})=>{
    for(const s of [-1,1]){
@@ -175,24 +175,20 @@ function character(T,root){
      for(let i=-1;i<=1;i++)tube(12,6,u=>{
        const angle=-.58+4.22*u;
        return [s*(4.56+i*.78),-.93*sin(angle),-.93*cos(angle)]
-     },u=>.39-.3*u*u,0xd7a892)
+     },u=>.39-.3*u*u,0x977253)
    }
  });
  sculpt(T,root,'Vera • ruff',({ell,tuft,grid,vertex})=>{
-   ell(0,-2,-1,5.7,6.95,8.35,0x40334f);
-   ell(0,-3.5,3,4.9,5.55,4.8,0x938099);
+   ell(0,-2,-1,5.7,6.95,8.35,0x352d25);
+   ell(0,-3.5,3,4.9,5.55,4.8,0x685b50);
    for(let s of [-1,1]){
      tuft([s*2,-4,-5],[s*5,-8,-6],[s*4.8,-9.35,-8],1.52,black);
-     tuft([s*3.6,-6.1,-5.7],[s*4.65,-9,-6.3],[s*4.6,-12.97,-6.42],1.11,0x3b2a42);
+     tuft([s*3.6,-6.1,-5.7],[s*4.65,-9,-6.3],[s*4.6,-12.97,-6.42],1.11,0x2e2620);
      for(let j=0;j<6;j++){
        const a=j/5;
-       tuft([s*(1+3*a),-.28,4-a*3],[s*(3+3*a),-4.4,7-a*4],[s*(2.2+5*a),-7.1+4*a,5-a*4],1.45,j%2?0x987991:0xc09cb0)
+       tuft([s*(1+3*a),-.28,4-a*3],[s*(3+3*a),-4.4,7-a*4],[s*(2.2+5*a),-7.1+4*a,5-a*4],1.45,j%2?0x66584d:0x856f5d)
      }
-     grid(9,7,(u,v)=>vertex(s*(1+3.7*u),-3.7+(.4+1.38*u)*(v-.5)*2-.44*u,8+.45*sin(u*pi)+.31*sin(2*pi*v),black,.77+.75*sin(v*2*pi)));
-     tuft([s*.9,-4.1,7.75],[s*1.8,-6.4,8.45],[s*3,-8.4,7.4],.66,black)
    }
-   ell(0,-4,8.18,1.42,1.65,.66,0xf5bb76);ell(0,-4,8.61,1.05,1.25,.64,0xc12f5b);
-   ell(-.34,-3.51,9.24,.25,.31,.12,0xffefdc,0,5,7)
  });
  sculpt(T,neck,'Vera • charcoal and lilac',({ell,tuft,grid,vertex,tube})=>{
    // Deep, cupped pinnae with a dark margin, a rose interior and inner folds.
@@ -203,62 +199,31 @@ function character(T,root){
        const x=s*(5.31+5.39*t+q*width);
        const y=2.52+12.65*t+.68*q*(1-t);
        const z=-.34-2.08*t+1.91*q*q*(1-t)+.9*sin(pi*t)+(inner?1.04:0);
-       vertex(x,y,z,inner?(u>.68?0xd68ca9:0xb25a83):(v<.12?lavender:0x463550),inner?.51+.53*t+.17*q:1.14-.33*t)
+       vertex(x,y,z,inner?(u>.68?0x956f51:0x6e5643):(v<.12?lavender:0x362e26),inner?.51+.53*t+.17*q:1.14-.33*t)
      });
-     tuft([5.1*s,3,1.7],[8.15*s,5,1.34],[9.49*s,10.1,-.41],.94,0xfeabc1);
-     tuft([6.8*s,3.7,2.4],[7.97*s,5.4,2.5],[8.21*s,7.7,1.21],1.01,0x74506b)
+     tuft([5.1*s,3,1.7],[8.15*s,5,1.34],[9.49*s,10.1,-.41],.94,0xad8565);
+     tuft([6.8*s,3.7,2.4],[7.97*s,5.4,2.5],[8.21*s,7.7,1.21],1.01,0x4d4137)
    }
    ell(0,0,0,9.15,7.74,7.12,fur,0,19,28);
    for(let s of [-1,1]){
      for(let i=0;i<4;i++){
-       tuft([s*6.8,1.05-i*.85,1.6],[s*(9.2-.2*i),-.6-i*.68,2.5],[s*(10.36-.63*i),.67-1.63*i,2-i*.35],1.21,i%2?0x8b6f8f:0x675477)
+       tuft([s*6.8,1.05-i*.85,1.6],[s*(9.2-.2*i),-.6-i*.68,2.5],[s*(10.36-.63*i),.67-1.63*i,2-i*.35],1.21,i%2?0x5f5348:0x4f4339)
      }
-     ell(s*2.34,-2.34,5.31,3.45,2.58,1.57,0xb19ab2,s*.15);
-     ell(s*5.55,-1.93,5.25,1.57,.45,.32,0xd38499,s*.15,6,10);
-     tuft([s*1.84,1,5.9],[s*4.71,3.9,6],[s*7.8,2.55,4.87],.57,0x352336);
-     tube(7,6,u=>[s*(1.77*u),-2.83-.43*sin(u*pi),7.12-.26*u],u=>.108,0x241926);
-     tuft([s*1.28,-3.17,7.16],[s*1.19,-3.88,7.17],[s*.82,-4.47,7.22],.354,0xfff0dc)
+     ell(s*2.34,-2.34,5.31,3.45,2.58,1.57,0x7b6b5d,s*.15);
+     tuft([s*1.84,1,5.9],[s*4.71,3.9,6],[s*7.8,2.55,4.87],.57,0x26201b);
+     tube(7,6,u=>[s*(1.77*u),-2.83-.43*sin(u*pi),7.12-.26*u],u=>.108,0x1d1814);
+     tuft([s*1.28,-3.17,7.16],[s*1.19,-3.88,7.17],[s*.82,-4.47,7.22],.354,0xe0dbd7)
    }
-   ell(0,-2.09,7.16,1.12,.72,.67,0x2a1b34);
+   ell(0,-2.09,7.16,1.12,.72,.67,0x241d17);
    ell(-.25,-1.83,7.79,.47,.18,.09,petal,.08,5,8);
-   // Side-swept fringe, dark ribbon and a small garnet clasp.
-   for(let i=0;i<6;i++){
-     let x=-5.7+i*2;
-     tuft([x*.44,6.5,-.65],[x+1.45,7.9,5.27],[x-1.21,2.15+Math.abs(x)*.33,7.32-.45*Math.abs(x)],1.82,[0x90738f,0xb699b0,0x967b9a,0x80678b,0x998099,0x775f80][i])
-   }
-   tuft([1.29,6.04,5.34],[2.31,4.77,6.77],[-1.27,1.26,7.46],1.21,0xac8aa5);
-   tuft([.76,6.16,5.95],[1.47,5.74,6.71],[.33,4.32,7.11],.24,0xfad4de);
-   for(const s of [-1,1]){
-     grid(12,10,(u,v)=>{
-       const x=(.3+3.22*u)*s,y=(v-.5)*(1.2+3*u);
-       vertex(-6.44+x*.88-y*.48,5.38+x*.48+y*.88,6.13+.68*sin(pi*u)+.36*cos(v*pi*2),0x2e233b,.45+1.84*Math.pow(cos((v+.1)*pi),6))
-     });
-     tuft([-6.65,5,4.99],[-7.69+s*1.3,3.7,5.47],[-8.31+s*1.75,1.22,4.63],.66,0x2e233b)
-   }
-   ell(-6.5,5.32,6.69,.91,.93,.59,0xe7ad69);
-   ell(-6.5,5.32,7.21,.67,.72,.42,0xe74779)
  });
  const pony=new T.Group();neck.add(pony);pony.position.set(-7,5.5,3.9);
- sculpt(T,pony,'Vera • side ponytail',({tuft,tube})=>{
-   for(let i=0;i<5;i++){
-     const curl=u=>[-(3.5+i*.43)*u-(3.92+i*.31)*sin(pi*u)+1.73*sin(2*pi*u)*u,
-       (5.41-i*.37)*sin(1.57*pi*u)-u*(4.44+i*1.24),-.3*i-4.8*u+1.3*sin(pi*u)];
-     tube(19,9,curl,u=>(1.43-.09*i)*((1-u)**.58+.012),[0xb393ac,0x876a91,0x5d456a,0x88638a,0x412d53][i]);
-     if(!i)tuft([-1.4,1.85,.72],[-3.1,2.16,1.48],[-4.1,.55,.03],.33,0xf3cadd)
-   }
- });
  const eyes=[];
  for(const s of [-1,1]){
    const lid=new T.Group();neck.add(lid);lid.position.set(s*4.22,.14,5.79);lid.rotation.y=s*.37;eyes.push(lid);
    sculpt(T,lid,'Vera • ruby eyes',({ell,tuft})=>{
-     ell(0,0,0,2.64,2.66,1.22,0x200f29);
-     ell(0,-.14,.53,2.26,2.34,1.14,0x9b1049);
-     ell(0,-.65,1,1.97,1.74,.93,0xf73473);
-     ell(0,-1.41,1.46,1.37,.74,.55,0xff9772);
-     ell(-s*.15,.26,1.38,1.03,1.68,.79,0x270e26);
-     ell(-.73,.98,2.06,.61,.66,.18,0xfff3fc,.22,7,10);
-     ell(.87,-.92,1.97,.22,.24,.13,0xffedce,0,5,7);
-     tuft([s*1.41,1.61,.47],[s*2.65,1.3,.45],[s*3.13,2.21,.2],.43,0x211125)
+     ell(0,0,.1,.92,.95,.7,0x0b0908);
+     ell(-.24,.3,.72,.2,.2,.1,0xcfc6bd,0,5,7)
    })
  }
  return {eyes,neck,pony,feet}
@@ -314,22 +279,22 @@ function wings(T,body){
        grid(12,9,(u,v)=>{
          const a=skin(u,v);
          const shade=.53+.43*sin(pi*v)**.62+.22*sin(pi*u)+.13*cos(v*pi*8)*u;
-         const dye=u===1?0xf49fa7:u>.89?0xba527e:u>.73?0x983c73:u>.47?0x692956:u>.25?0x50234d:0x3d213e;
+         const dye=u===1?0xa87e5c:u>.89?0x705640:u>.73?0x5a4533:u>.47?0x403124:u>.25?0x33281e:0x2a221b;
          vertex(...a,dye,shade*(j===4?.73:1))
        });
        if(j<4){
-         tube(13,5,v=>skin(1,v),v=>.26-.071*sin(pi*v),0x3d1c3b);
-         tube(10,6,u=>finger(j,u),u=>(j?.75:1.27)*(1-.78*u),0x2f1b37);
-         tube(9,4,u=>{const p=finger(j,u);p[2]+=(j?.72:1.18)*(1-.78*u);return p},u=>.23*(1-.68*u),j?0x995573:0xc78691)
+         tube(13,5,v=>skin(1,v),v=>.26-.071*sin(pi*v),0x292019);
+         tube(10,6,u=>finger(j,u),u=>(j?.75:1.27)*(1-.78*u),0x261e17);
+         tube(9,4,u=>{const p=finger(j,u);p[2]+=(j?.72:1.18)*(1-.78*u);return p},u=>.23*(1-.68*u),j?0x5f4d3e:0x876a52)
        }
      }
      const limb=u=>u<.45?curve(shoulder,elbow,.75,u/.45):curve(elbow,wrist,.4,(u-.45)/.55);
      grid(11,6,(u,v)=>{
        const a=limb(1-u),b=finger(5,u);
-       vertex(mix(a[0],b[0],v),mix(a[1],b[1],v),mix(a[2],b[2],v),0x5a304e,.54+.36*sin(pi*v))
+       vertex(mix(a[0],b[0],v),mix(a[1],b[1],v),mix(a[2],b[2],v),0x3a2f25,.54+.36*sin(pi*v))
      });
-     tube(16,8,limb,u=>1.88-.76*u,0x42304c);
-     tube(10,6,u=>[wrist[0]+s*u*1.96,wrist[1]+3.52*u-.94*u*u,wrist[2]+u*1.33],u=>.89*(1-u)+.06,0xf2c4a6)
+     tube(16,8,limb,u=>1.88-.76*u,0x332b24);
+     tube(10,6,u=>[wrist[0]+s*u*1.96,wrist[1]+3.52*u-.94*u*u,wrist[2]+u*1.33],u=>.89*(1-u)+.06,0xa9805e)
    }
  }
  const flight=sculpt(T,body,'Vera • articulated wings',tools=>flex(rest,tools),true);

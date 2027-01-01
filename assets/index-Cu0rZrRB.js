@@ -23,7 +23,7 @@ function __stampNames(record) {
     if(__t(key)!==key) Object.defineProperty(record,field,{enumerable:true,get:()=>__t(key,{room})});
   }
 }
-import {createVera as __createVera} from "./angu/vera.js?vera=3";
+import {createVera as __createVera} from "./angu/vera.js?vera=4";
 import * as __angu from "./angu/room.js?angu=13";
 import {createOfficePuzzle as __createPuzzle} from "./office/puzzle.js?v=4";
 import {createKeyhole as __createKeyhole} from "./cinema/keyhole.js?v=3";
