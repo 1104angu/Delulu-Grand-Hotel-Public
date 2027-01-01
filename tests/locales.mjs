@@ -26,7 +26,7 @@ assert.deepEqual(languages,['zh-TW','en','ja','ko']);
 assert.ok(read('assets/index-Cu0rZrRB.js').includes('"1":"radio.hotel_1_caption"'), 'Hotel announcement must read its localized caption');
 assert.ok(!source.includes('德露露大飯店'), 'Outdated hotel name in game source');
 assert.equal(t('radio.hotel_1_caption'),'Delulu 大飯店謹向各位介紹哈瓦那先生。');
-assert.match(t('cards.preserve_intro'),/開幕還早/);
+assert.match(t('cards.preserve_intro'),/薇絲珀.*開幕還早/);
 assert.equal(Object.keys(dict.tapeVoice).length,Object.values(tapeCaptions).flat().length);
 assert.equal(t('route.guest_room',{name:'$& {name}'}),'207　·　$& {name} 的房間　·　點床小睡一下');
 assert(!html('route.guest_room',{name:'<b>'}).includes('<b>'));
@@ -39,6 +39,8 @@ for(const code of languages.slice(1)) {
     if(text)assert.deepEqual(slots(text),slots(dict[area][id].text),area+'.'+id);
   }
   await selectLanguage(code);
+  const batName={en:'Vesper',ja:'ヴェスパー',ko:'베스퍼'}[code];
+  for(const key of ['stamp.preserve_name','cards.preserve_intro']) assert.ok(t(key).includes(batName),code+' '+key);
   if (!patch.start?.title) assert.equal(t('start.title'),dict.start.title.text);
 }
 await selectLanguage('zh-TW');

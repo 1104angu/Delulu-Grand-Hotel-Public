@@ -60,7 +60,7 @@ check('new sighting and old preserves use the same save key and 0.68 s focus',()
  const rec=section('ip(`preserve`',',ip(`wall`');
  assert.match(rec,/stamp\.preserve_place.*stamp\.preserve_name.*`vera`.*level:0/);
  assert.match(__t("stamp.preserve_place"),/東側電梯/);
- assert.equal(__t("stamp.preserve_name"),"手寫的舊日期");
+ assert.equal(__t("stamp.preserve_name"),"倒掛的薇絲珀");
  assert.match(built,/preserve:\{get intro\(\)\{return __t\("cards\.preserve_intro"\)\}\}/);
  assert.doesNotMatch(built,/Apricot|過期了。|`jar`/);
  assert.ok(built.includes('n(ye,l,c,k,E&&!document.hidden);if(r)ce(e,r,0)'));
